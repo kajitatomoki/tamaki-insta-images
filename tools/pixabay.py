@@ -16,7 +16,8 @@ def api(params):
     key = os.environ.get("PIXABAY_API_KEY")
     if not key: sys.exit("PIXABAY_API_KEY is not set in this session (it is read when the session starts).")
     q = urllib.parse.urlencode({"key": key, "image_type": "photo", "safesearch": "true", **params})
-    with urllib.request.urlopen(f"https://pixabay.com/api/?{q}", timeout=30) as r:
+    req = urllib.request.Request(f"https://pixabay.com/api/?{q}", headers={"User-Agent": "Mozilla/5.0 (tamaki-insta)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 def search(query, n=10, orientation="vertical"):
@@ -25,7 +26,7 @@ def search(query, n=10, orientation="vertical"):
     out = []
     for h in d.get("hits", []):
         tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
-        if tags & PEOPLE: continue
+        if any(p in t for t in tags for p in PEOPLE) or "ai generated" in tags: continue
         out.append({"id": h["id"], "tags": h["tags"], "size": f'{h["imageWidth"]}x{h["imageHeight"]}', "preview": h["webformatURL"], "page": h["pageURL"]})
         if len(out) >= n: break
     print(json.dumps(out, ensure_ascii=False, indent=1))
@@ -34,7 +35,7 @@ def get(pid):
     d = api({"id": pid}); h = d["hits"][0]
     url = h.get("largeImageURL") or h["webformatURL"]
     dest = STOCK / f"{pid}.jpg"
-    req = urllib.request.Request(url, headers={"User-Agent": "tamaki-insta/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (tamaki-insta)"})
     with urllib.request.urlopen(req, timeout=60) as r: dest.write_bytes(r.read())
     meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
     meta[str(pid)] = {"tags": h["tags"], "page": h["pageURL"], "user": h.get("user"), "license": "Pixabay Content License", "file": dest.name}

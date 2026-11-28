@@ -1,0 +1,37 @@
+{
+ "title": "冬のぬくもりを、指先に。（陽だまり）",
+ "slides": [
+  {
+   "type": "framed",
+   "bg": "stock:1088142",
+   "ring": "hidamari",
+   "title": "冬のぬくもりを、指先に。",
+   "sub": "大粒の指輪「陽だまり」"
+  },
+  {
+   "type": "photo",
+   "img": "hidamari_hand",
+   "eyebrow": "HIDAMARI",
+   "title": "華やかな、大粒の輝き",
+   "sub": "ゴールドカラーで、手元をあたたかく"
+  },
+  {
+   "type": "pair",
+   "ring": "hidamari",
+   "box": "box_yellow_ringed",
+   "name": "陽だまり",
+   "box_name": "黄",
+   "copy": "華やかな輝きに、陽の色を。"
+  },
+  {
+   "type": "scene",
+   "img": "stock:4651978",
+   "eyebrow": "WINTER TOWN",
+   "title": "灯りのともる、冬の街へ。",
+   "sub": "ぬくもりを、指先にまとって"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

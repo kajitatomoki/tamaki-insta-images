@@ -1,0 +1,31 @@
+{
+ "title": "ホワイトクリスマスに。（恋心 白・桃）",
+ "slides": [
+  {
+   "type": "scene",
+   "img": "stock:9935921",
+   "eyebrow": "WHITE CHRISTMAS",
+   "title": "ホワイトクリスマスに。",
+   "sub": "恋心の「白」と「桃」",
+   "countdown": true
+  },
+  {
+   "type": "framed",
+   "bg": "stock:9935921",
+   "ring": "koigokoro_white",
+   "title": "白　純粋さと、澄んだ輝き",
+   "sub": "雪のように、まっさらなハート",
+   "countdown": false
+  },
+  {
+   "type": "photo",
+   "img": "koigokoro_pink",
+   "eyebrow": "KOIGOKORO / PINK",
+   "title": "桃　やさしさと、恋のときめき",
+   "sub": "聖夜を、やわらかく彩って"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

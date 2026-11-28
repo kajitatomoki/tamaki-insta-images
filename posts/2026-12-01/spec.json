@@ -1,0 +1,81 @@
+{
+ "title": "選べる小箱、6色。",
+ "slides": [
+  {
+   "type": "scene",
+   "img": "stock:5859689",
+   "eyebrow": "CHRISTMAS GIFT",
+   "title": "贈る指輪を、選べる小箱で。",
+   "sub": "全商品、お好きな色の小箱でお届けします",
+   "countdown": true
+  },
+  {
+   "type": "grid",
+   "eyebrow": "GIFT BOX",
+   "title": "選べる小箱、6色。",
+   "imgs": [
+    "box_red",
+    "box_pink",
+    "box_yellow_ringed",
+    "box_lightgreen_ringed",
+    "box_water",
+    "box_blue"
+   ],
+   "line1": "どの色で贈りますか？",
+   "line2": "赤・桃・黄・黄緑・水・青",
+   "countdown": false
+  },
+  {
+   "type": "pair",
+   "ring": "koigokoro_red_held",
+   "box": "box_red",
+   "name": "恋心（赤）",
+   "box_name": "赤",
+   "copy": "情熱の赤を、赤い小箱に。"
+  },
+  {
+   "type": "pair",
+   "ring": "hakurin_satin",
+   "box": "box_pink",
+   "name": "白凛",
+   "box_name": "桃",
+   "copy": "凛とした一粒に、やさしい桃色を。"
+  },
+  {
+   "type": "pair",
+   "ring": "hidamari",
+   "box": "box_yellow_ringed",
+   "name": "陽だまり",
+   "box_name": "黄",
+   "copy": "華やかな輝きに、陽の色を。"
+  },
+  {
+   "type": "pair",
+   "ring": "koigokoro_green",
+   "box": "box_lightgreen_ringed",
+   "name": "恋心（緑）",
+   "box_name": "黄緑",
+   "copy": "みずみずしい緑を、若葉の箱に。"
+  },
+  {
+   "type": "pair",
+   "ring": "minamo_close",
+   "box": "box_water",
+   "name": "水面",
+   "box_name": "水",
+   "copy": "透き通る青に、空の色を重ねて。"
+  },
+  {
+   "type": "pair",
+   "ring": "koigokoro_purple",
+   "box": "box_blue",
+   "name": "恋心（紫）",
+   "box_name": "青",
+   "copy": "気品の紫を、夜空の箱に。"
+  },
+  {
+   "type": "cta",
+   "head": "箱の色は、ご購入時に"
+  }
+ ]
+}

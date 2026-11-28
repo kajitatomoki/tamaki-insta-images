@@ -165,7 +165,7 @@ def s_cta(s, date):
 def s_scene(s, date):
     """Full-bleed seasonal photo (Pixabay) with a short message. No ring is composited into the photo."""
     im = crop(s["img"], W, H, s.get("zoom", 1.0), s.get("cy"))
-    im = Image.blend(im, Image.new("RGB", (W, H), BG), s.get("dim", 0.25)); im = fade(im, 0.55, 235); d = ImageDraw.Draw(im)
+    im = Image.blend(im, Image.new("RGB", (W, H), BG), s.get("dim", 0.3)); im = fade(im, 0.5, 248); d = ImageDraw.Draw(im)
     if s.get("countdown"): chip(d, date, 70)
     if s.get("eyebrow"): ctext(d, 1000, s["eyebrow"], LAT(32), GOLD, spacing=8)
     ctext(d, 1050, s["title"], fit(d, s["title"], (64, 56, 50)), CREAM)

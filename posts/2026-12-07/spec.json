@@ -1,0 +1,44 @@
+{
+ "title": "贈る相手別ギフトガイド",
+ "slides": [
+  {
+   "type": "scene",
+   "img": "stock:8453337",
+   "eyebrow": "CHRISTMAS GIFT GUIDE",
+   "title": "贈る相手別、指輪の選び方",
+   "sub": "彼女へ・大切な方へ・ご友人へ・ご自分へ",
+   "countdown": true
+  },
+  {
+   "type": "photo",
+   "img": "koigokoro_red_dark",
+   "eyebrow": "FOR HER",
+   "title": "彼女へ　恋心",
+   "sub": "想いをまっすぐ伝えたい方に"
+  },
+  {
+   "type": "photo",
+   "img": "hakurin_satin",
+   "eyebrow": "FOR SOMEONE SPECIAL",
+   "title": "大切な方へ　白凛",
+   "sub": "凛とした一粒で、特別な夜を"
+  },
+  {
+   "type": "photo",
+   "img": "minamo_side",
+   "eyebrow": "FOR FRIENDS",
+   "title": "ご友人へ　水面",
+   "sub": "さりげなく使いやすい細身のデザイン"
+  },
+  {
+   "type": "photo",
+   "img": "hidamari",
+   "eyebrow": "FOR YOURSELF",
+   "title": "ご自分へ　陽だまり",
+   "sub": "一年がんばったご褒美に、大粒の輝きを"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "title": "冬の澄んだ空の色。（水面）",
+ "slides": [
+  {
+   "type": "framed",
+   "bg": "stock:10359152",
+   "ring": "minamo_close",
+   "title": "冬の澄んだ空の色。",
+   "sub": "透き通る青の指輪「水面」"
+  },
+  {
+   "type": "photo",
+   "img": "minamo_side",
+   "eyebrow": "MINAMO",
+   "title": "細身で、毎日に",
+   "sub": "重ねづけにも、一本でも"
+  },
+  {
+   "type": "photo",
+   "img": "minamo_hand",
+   "eyebrow": "MINAMO",
+   "title": "手元に、小さな青",
+   "sub": "冬のコーデのアクセントに"
+  },
+  {
+   "type": "pair",
+   "ring": "minamo_close",
+   "box": "box_water",
+   "name": "水面",
+   "box_name": "水",
+   "copy": "透き通る青に、空の色を重ねて。"
+  },
+  {
+   "type": "scene",
+   "img": "stock:7733877",
+   "eyebrow": "WINTER NIGHT",
+   "title": "澄んだ冬の夜空のように。",
+   "sub": "静かに、まっすぐに輝く青"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

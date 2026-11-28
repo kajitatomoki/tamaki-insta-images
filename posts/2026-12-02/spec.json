@@ -1,0 +1,44 @@
+{
+ "title": "聖夜に、まっすぐな想いを。（恋心 赤）",
+ "slides": [
+  {
+   "type": "framed",
+   "bg": "stock:8449616",
+   "ring": "koigokoro_red_dark",
+   "title": "聖夜に、まっすぐな想いを。",
+   "sub": "ハートの指輪「恋心」赤"
+  },
+  {
+   "type": "photo",
+   "img": "koigokoro_red_nails",
+   "eyebrow": "KOIGOKORO / RED",
+   "title": "情熱の赤",
+   "sub": "光を受けて、深くきらめく"
+  },
+  {
+   "type": "photo",
+   "img": "koigokoro_red_held",
+   "eyebrow": "KOIGOKORO / RED",
+   "title": "指先に、小さなハート",
+   "sub": "さりげなく、でも確かに"
+  },
+  {
+   "type": "pair",
+   "ring": "koigokoro_red_held",
+   "box": "box_red",
+   "name": "恋心（赤）",
+   "box_name": "赤",
+   "copy": "情熱の赤を、赤い小箱に。"
+  },
+  {
+   "type": "scene",
+   "img": "stock:3023415",
+   "eyebrow": "MERRY CHRISTMAS",
+   "title": "赤い光に、想いをのせて。",
+   "sub": "大切な方へのクリスマスに"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}

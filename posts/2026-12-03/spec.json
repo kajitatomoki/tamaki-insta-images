@@ -1,0 +1,39 @@
+{
+ "title": "聖夜を照らす、ひと粒。（白凛）",
+ "slides": [
+  {
+   "type": "framed",
+   "bg": "stock:5884606",
+   "ring": "hakurin_satin",
+   "title": "聖夜を照らす、ひと粒。",
+   "sub": "一粒石の指輪「白凛」"
+  },
+  {
+   "type": "photo",
+   "img": "hakurin_satin",
+   "eyebrow": "HAKURIN",
+   "title": "凛とした輝き",
+   "sub": "六本の爪で支える、大きな一粒",
+   "zoom": 1.6,
+   "cy": 420
+  },
+  {
+   "type": "pair",
+   "ring": "hakurin_satin",
+   "box": "box_pink",
+   "name": "白凛",
+   "box_name": "桃",
+   "copy": "凛とした一粒に、やさしい桃色を。"
+  },
+  {
+   "type": "scene",
+   "img": "stock:8508889",
+   "eyebrow": "SILENT NIGHT",
+   "title": "静かな夜に、凛とした輝きを。",
+   "sub": "キャンドルの灯りのように"
+  },
+  {
+   "type": "cta"
+  }
+ ]
+}
