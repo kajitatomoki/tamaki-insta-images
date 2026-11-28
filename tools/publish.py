@@ -36,6 +36,9 @@ def main():
     folder = pathlib.Path(sys.argv[1])
     dry = "--dry-run" in sys.argv
     post = json.loads((folder / "post.json").read_text(encoding="utf-8"))
+    import re
+    if len(re.findall(r"#\S+", post["caption"])) > 5:
+        sys.exit("caption has more than 5 hashtags (Instagram limit); fix the caption first")
     if post.get("published_id"):
         sys.exit(f"already published: {post.get('permalink')}")
     urls = [f"{RAW}/{folder.as_posix()}/{name}" for name in post["images"]]

@@ -32,7 +32,7 @@
    - `posts/<日付>/spec.json` を書き、`python3 -I tools/render.py posts/<日付>` で画像を作る（スライドの型は tools/render.py の先頭に説明あり）
    - `post.json` を書く：title, scheduled（`<日付>T20:00:00+09:00`）, approved: false, version, images（render の出力名）, caption
    - キャプション：冒頭「指輪専門本舗『環』TAMAKIでございます。\n〜手の届く贅沢を〜」、12/24まではクリスマスまでの日数、
-     最後に価格・小箱・購入導線・素材の一文、ハッシュタグ10〜13個（12/25まではクリスマス系を中心に）
+     最後に価格・小箱・購入導線・素材の一文、ハッシュタグは5個まで（Instagramの上限。超えると投稿できない。#環TAMAKI を必ず入れ、12/25まではクリスマス系を1〜2個）
    - 季節のフリー素材（Pixabay）を1投稿に1〜2枚使う：`python3 -I tools/pixabay.py search "クリスマス イルミネーション" --n 8` で候補を出し、
      プレビューを見て選び、`python3 -I tools/pixabay.py get <id>` で assets/stock/ に保存。スライドは `scene`（季節の写真＋一言）か
      `framed`（季節の写真をぼかした背景に、指輪の写真を額縁のように重ねる）を使う。
