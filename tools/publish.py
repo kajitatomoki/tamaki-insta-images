@@ -1,0 +1,59 @@
+"""Publish a carousel post to Instagram (@tamakiringyubiwa) via the Graph API.
+
+Usage: python3 tools/publish.py posts/2026-12-01            # publish
+       python3 tools/publish.py posts/2026-12-01 --dry-run  # build containers only, do not publish
+
+The access token is injected by the session's network proxy for graph.facebook.com,
+so no token is read or sent here.
+"""
+import json, sys, time, urllib.parse, urllib.request, pathlib
+
+IG_USER = "17841427223611559"
+API = "https://graph.facebook.com/v21.0"
+RAW = "https://raw.githubusercontent.com/kajitatomoki/tamaki-insta-images/main"
+
+def call(method, path, **params):
+    data = urllib.parse.urlencode(params).encode() if method == "POST" else None
+    url = f"{API}/{path}" + ("" if method == "POST" else "?" + urllib.parse.urlencode(params))
+    req = urllib.request.Request(url, data=data, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"API error {e.code} on {path}: {e.read().decode()}")
+
+def wait_ready(cid):
+    for _ in range(30):
+        st = call("GET", cid, fields="status_code,status")
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            sys.exit(f"container {cid} failed: {st}")
+        time.sleep(5)
+    sys.exit(f"container {cid} not ready in time")
+
+def main():
+    folder = pathlib.Path(sys.argv[1])
+    dry = "--dry-run" in sys.argv
+    post = json.loads((folder / "post.json").read_text(encoding="utf-8"))
+    if post.get("published_id"):
+        sys.exit(f"already published: {post.get('permalink')}")
+    urls = [f"{RAW}/{folder.as_posix()}/{name}" for name in post["images"]]
+    children = []
+    for u in urls:
+        c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true")["id"]
+        wait_ready(c); children.append(c)
+    parent = call("POST", f"{IG_USER}/media", media_type="CAROUSEL",
+                  children=",".join(children), caption=post["caption"])["id"]
+    wait_ready(parent)
+    if dry:
+        print(f"dry run OK: carousel container {parent} with {len(children)} images (not published)")
+        return
+    pub = call("POST", f"{IG_USER}/media_publish", creation_id=parent)["id"]
+    link = call("GET", pub, fields="permalink").get("permalink")
+    post["published_id"], post["permalink"] = pub, link
+    (folder / "post.json").write_text(json.dumps(post, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"published: {link}")
+
+if __name__ == "__main__":
+    main()
