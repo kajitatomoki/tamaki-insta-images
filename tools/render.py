@@ -10,10 +10,12 @@ spec.json:
     {"type": "grid", "eyebrow": "...", "title": "...", "imgs": ["koigokoro_red_dark", ...], "line1": "...", "line2": "...", "countdown": true},
     {"type": "text", "eyebrow": "...", "lines": [["text", "h"|"m"|"s", "cream"|"gold"]]},
     {"type": "sizetable"},
-    {"type": "cta", "head": "聖なる夜の贈り物に", "eyebrow": "MERRY CHRISTMAS"}
+    {"type": "cta", "head": "聖なる夜の贈り物に", "eyebrow": "MERRY CHRISTMAS"},
+    {"type": "scene", "img": "stock:123456", "eyebrow": "...", "title": "...", "sub": "...", "dim": 0.25, "countdown": false},
+    {"type": "framed", "bg": "stock:123456", "ring": "minamo_close", "title": "...", "sub": "..."}
   ]
 }
-Images are referenced by name from assets/catalog.json. Images with a "lid" entry are always cropped to the lid.
+Images are referenced by name from assets/catalog.json, or "stock:<pixabay id>" for photos fetched with tools/pixabay.py. Images with a "lid" entry are always cropped to the lid.
 """
 import datetime as dt, json, math, pathlib, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -32,7 +34,11 @@ LAT = lambda s: F("CormorantGaramond-Medium.ttf", s)
 COL = {"cream": CREAM, "gold": GOLD, "muted": MUTED}
 SIZE = {"h": lambda: MIN(60), "m": lambda: MINM(34), "s": lambda: MINM(30), "l": lambda: LAT(44)}
 
-def load(name): return Image.open(SRC / f"{name}.jpg").convert("RGB")
+STOCK = ROOT / "assets/stock"
+
+def load(name):
+    if name.startswith("stock:"): return Image.open(STOCK / f"{name[6:]}.jpg").convert("RGB")
+    return Image.open(SRC / f"{name}.jpg").convert("RGB")
 
 def ctext(d, y, t, f, fill, spacing=0):
     if spacing:
@@ -47,7 +53,7 @@ def fit(d, t, sizes=(64, 56, 50, 44), maxw=W - 120):
     return MIN(sizes[-1])
 
 def crop(name, rw, rh, zoom=1.0, cy=None):
-    meta = CAT[name]; im = load(name); w, h = im.size
+    meta = CAT.get(name, {}); im = load(name); w, h = im.size
     if "lid" in meta:
         cx, cy, s = meta["lid"]; ch = s; cw = int(s * rw / rh)
     else:
@@ -156,7 +162,29 @@ def s_cta(s, date):
         ctext(d, y, t, f, c); y += gap
     sparkle(d, [(110, 110, 22), (170, 170, 10), (W - 110, H - 210, 22), (W - 170, H - 260, 10)]); brand(d); return im
 
-RENDER = {"cover": s_cover, "photo": s_photo, "pair": s_pair, "grid": s_grid, "text": s_text, "sizetable": s_sizetable, "cta": s_cta}
+def s_scene(s, date):
+    """Full-bleed seasonal photo (Pixabay) with a short message. No ring is composited into the photo."""
+    im = crop(s["img"], W, H, s.get("zoom", 1.0), s.get("cy"))
+    im = Image.blend(im, Image.new("RGB", (W, H), BG), s.get("dim", 0.25)); im = fade(im, 0.55, 235); d = ImageDraw.Draw(im)
+    if s.get("countdown"): chip(d, date, 70)
+    if s.get("eyebrow"): ctext(d, 1000, s["eyebrow"], LAT(32), GOLD, spacing=8)
+    ctext(d, 1050, s["title"], fit(d, s["title"], (64, 56, 50)), CREAM)
+    if s.get("sub"): ctext(d, 1160, s["sub"], MINM(32), CREAM, spacing=1)
+    brand(d); return im
+
+def s_framed(s, date):
+    """Seasonal photo as a blurred backdrop with the ring photo shown as a separate framed card."""
+    bg = crop(s["bg"], W, H).filter(ImageFilter.GaussianBlur(s.get("blur", 6)))
+    im = Image.blend(bg, Image.new("RGB", (W, H), BG), 0.45); d = ImageDraw.Draw(im)
+    if s.get("countdown", True): chip(d, date, 60)
+    cw, ch = 700, 875; x, y = (W - cw) // 2, 150
+    d.rectangle([x - 14, y - 14, x + cw + 14, y + ch + 14], fill=CREAM)
+    im.paste(crop(s["ring"], cw, ch), (x, y))
+    ctext(d, 1080, s["title"], fit(d, s["title"], (56, 50, 44)), CREAM)
+    if s.get("sub"): ctext(d, 1170, s["sub"], MINM(30), GOLD, spacing=1)
+    brand(d); return im
+
+RENDER = {"scene": s_scene, "framed": s_framed, "cover": s_cover, "photo": s_photo, "pair": s_pair, "grid": s_grid, "text": s_text, "sizetable": s_sizetable, "cta": s_cta}
 
 def render(folder):
     folder = pathlib.Path(folder); folder = folder if folder.is_absolute() else ROOT / folder
