@@ -1,0 +1,10 @@
+{
+  "title": "クリスマスカラーの、緑と赤。（恋心）",
+  "slides": [
+    {"type": "cover", "img": "koigokoro_green", "title": "クリスマスカラーの、緑と赤。", "sub": "ハートの指輪「恋心」"},
+    {"type": "photo", "img": "koigokoro_green", "eyebrow": "KOIGOKORO / GREEN", "title": "緑　やすらぎと、新しいはじまり", "sub": "もみの木のような、深いグリーン"},
+    {"type": "photo", "img": "koigokoro_red_nails", "eyebrow": "KOIGOKORO / RED", "title": "赤　情熱と、まっすぐな想い", "sub": "聖夜をいろどる、華やかなレッド"},
+    {"type": "pair", "ring": "koigokoro_green", "box": "box_lightgreen_ringed", "name": "恋心（緑）", "box_name": "黄緑", "copy": "みずみずしい緑を、若葉の箱に。"},
+    {"type": "cta"}
+  ]
+}
