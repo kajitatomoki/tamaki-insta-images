@@ -44,6 +44,11 @@ h1{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0;line-hei
 .reel{display:block;width:calc(100% - 28px);max-width:340px;aspect-ratio:9/16;margin:0 14px 6px;border-radius:10px;background:#000;object-fit:cover}
 .kind{font-size:11.5px;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--gold);white-space:nowrap}
 .k-reel{color:var(--info);border-color:#2a3d57}
+.tt{margin:0 14px 12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tt summary{cursor:pointer;font-size:13.5px;color:var(--gold)}
+.tt .cap{margin:8px 0 0}
+.ttrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ttbtn{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none}
 .cap{margin:0 14px 12px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:7.2em;overflow:hidden;position:relative}
 .cap[data-open="true"]{max-height:none}
 .more{font:inherit;font-size:12.5px;color:var(--gold);background:none;border:0;padding:0 14px 12px;cursor:pointer;text-align:left}
@@ -112,6 +117,16 @@ function card(r){
     if(typeof r.poster==="string"&&VID_OK.test(r.poster))v.poster=r.poster;
     c.append(v);
     const n=document.createElement("div");n.className="count";n.textContent=`リール動画 ・ ${r.music_label||"音楽つき"} ・ タップで再生`;c.append(n);
+    if(r.tiktok_caption){
+      const tk=document.createElement("details");tk.className="tt";
+      const sm=document.createElement("summary");sm.textContent="TikTok用（動画の保存と説明文）";tk.append(sm);
+      const row=document.createElement("div");row.className="ttrow";
+      if(typeof r.download==="string"&&r.download.startsWith("https://")){const dl=document.createElement("a");dl.href=r.download;dl.target="_blank";dl.rel="noopener";dl.className="ttbtn";dl.textContent="動画を開いて保存";row.append(dl)}
+      const cp=document.createElement("button");cp.type="button";cp.className="ttbtn";cp.id="tt-"+r.id;cp.textContent="説明文をコピー";
+      const tx=document.createElement("div");tx.className="cap";tx.dataset.open="true";tx.textContent=r.tiktok_caption;
+      cp.onclick=()=>{try{navigator.clipboard.writeText(r.tiktok_caption).then(()=>toast("コピーしました"),()=>{selectText(tx)})}catch(e){selectText(tx)}};
+      row.append(cp);tk.append(row,tx);c.append(tk);
+    }
   }else if(imgs.length){
     const sl=document.createElement("div");sl.className="slides";
     imgs.forEach((p,i)=>{const im=document.createElement("img");im.src=p;im.loading="lazy";im.alt=`${m}/${d} の投稿 ${i+1}枚目`;sl.append(im)});
@@ -143,6 +158,7 @@ function card(r){
   }
   return c;
 }
+function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("選択しました。コピーしてください")}
 function undoBtn(r,label){const b=document.createElement("button");b.className="undo";b.type="button";b.id="undo-"+r.id;b.textContent=label;b.disabled=busy.has(r.id)||!db;b.onclick=()=>decide(r,"pending");return b}
 
 async function decide(r,status){

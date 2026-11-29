@@ -36,7 +36,9 @@ def main():
                "time": p["scheduled"][11:16], "permalink": p.get("permalink", "")}
         if reel:
             base = f"vid/{date}/v{ver}"; m = {f"{base}/reel.mp4": folder / "reel_preview.mp4", f"{base}/cover.jpg": folder / "reel_cover_small.jpg"}
-            row.update(video=f"{base}/reel.mp4", poster=f"{base}/cover.jpg", images=[], music_label=MUSIC.get(p.get("music"), "音楽つき"))
+            row.update(video=f"{base}/reel.mp4", poster=f"{base}/cover.jpg", images=[], music_label=MUSIC.get(p.get("music"), "音楽つき"),
+                       tiktok_caption=p.get("tiktok_caption", ""),
+                       download=f"https://raw.githubusercontent.com/kajitatomoki/tamaki-insta-images/main/posts/{date}/reel/reel.mp4")
         else:
             thumbs(folder, p["images"]); m = {f"img/{date}/v{ver}/{n}": folder / "thumbs" / n for n in p["images"]}
             row["images"] = list(m)
