@@ -55,7 +55,8 @@
    - `reel.json` を書き（clips：季節の写真 `stock:<id>` と商品写真を交互に、各2.5〜3秒、合計10〜15秒。cta 付き）、
      `music` は 12/25 までは silent_night と jingle_bells を交互、12/26 以降は winter_emo
    - `python3 -I tools/reel.py posts/<日付>/reel/reel.json` で reel.mp4 / reel_cover.jpg / プレビューを作る
-   - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T20:10:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）
+   - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T20:10:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）,
+     tiktok_caption（TikTok用。1〜2行の短いフック＋絵文字1〜2個＋ハッシュタグ5個。「でございます」は使わず、学生にも届く話し言葉。#環TAMAKI を入れる）
    - 動画から数コマ切り出して（ffmpeg -ss）文字の重なりや文字化けがないか見る
 4. コミットして push。新しい投稿ごとに `python3 -I tools/publish.py posts/<日付> --dry-run` で Instagram 側の確認を通す
 5. `python3 -I tools/app_rows.py` の出力で、承認ページを更新する
