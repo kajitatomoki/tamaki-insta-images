@@ -41,6 +41,9 @@ def EB(t, size=32):
 
 def load(name):
     if name.startswith("stock:"): return Image.open(STOCK / f"{name[6:]}.jpg").convert("RGB")
+    if name.startswith("own:"):
+        if "restricted" in CAT.get(name, {}): raise SystemExit(f"{name} is restricted: {CAT[name]['restricted']}")
+        return Image.open(ROOT / "assets/own" / f"own_{name[4:]}.jpg").convert("RGB")
     return Image.open(SRC / f"{name}.jpg").convert("RGB")
 
 def ctext(d, y, t, f, fill, spacing=0):

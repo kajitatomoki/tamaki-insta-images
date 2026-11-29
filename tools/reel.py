@@ -30,7 +30,7 @@ def EB(t, size=36):
     return R.LAT(size) if all(ord(ch) < 128 for ch in t) else R.MINM(size - 4)
 
 def still(c):
-    if not c["img"].startswith("stock:"):
+    if not c["img"].startswith(("stock:", "own:")):
         # product photo: keep it whole in a centered square over a blurred, darkened copy of itself
         from PIL import ImageFilter
         bg = R.crop(c["img"], W, H).filter(ImageFilter.GaussianBlur(28)); im = Image.blend(bg, Image.new("RGB", (W, H), R.BG), 0.55)

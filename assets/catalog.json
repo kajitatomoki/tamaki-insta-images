@@ -1,27 +1,228 @@
 {
-  "_note": "cx = 指輪の中心のx座標（トリミングの基準）。lid = 黒いハートの指輪（他社品）が写っているため、フタだけを切り抜く指定 [cx, cy, size]。lid がある画像は必ず lid で使う。",
-  "images": {
-    "hakurin_satin":        {"product": "白凛", "kind": "product", "cx": 880, "note": "サテン布の上、横から"},
-    "koigokoro_red_nails":  {"product": "恋心", "color": "赤", "kind": "held", "cx": 690, "note": "ネイルの指でつまむ。明るく華やか"},
-    "koigokoro_red_held":   {"product": "恋心", "color": "赤", "kind": "held", "cx": 600, "note": "指でつまむ、箱の前"},
-    "koigokoro_red_dark":   {"product": "恋心", "color": "赤", "kind": "product", "cx": 585, "note": "暗い背景"},
-    "koigokoro_pink":       {"product": "恋心", "color": "桃", "kind": "product", "cx": 585, "note": "暗い背景"},
-    "koigokoro_yellow":     {"product": "恋心", "color": "黄", "kind": "product", "cx": 610, "note": "暗い背景"},
-    "koigokoro_green":      {"product": "恋心", "color": "緑", "kind": "held", "cx": 610, "note": "指でつまむ、茶色の背景"},
-    "koigokoro_blue":       {"product": "恋心", "color": "青", "kind": "held", "cx": 610, "note": "指でつまむ、茶色の背景"},
-    "koigokoro_purple":     {"product": "恋心", "color": "紫", "kind": "product", "cx": 610, "note": "暗い背景"},
-    "koigokoro_white":      {"product": "恋心", "color": "白", "kind": "held", "cx": 610, "note": "指でつまむ、茶色の背景"},
-    "minamo_side":          {"product": "水面", "kind": "product", "cx": 600, "note": "グレーの布の上、斜め"},
-    "minamo_close":         {"product": "水面", "kind": "product", "cx": 600, "note": "グレーの布の上、寄り"},
-    "minamo_hand":          {"product": "水面", "kind": "worn", "cx": 520, "note": "手にはめた写真"},
-    "hidamari":             {"product": "陽だまり", "kind": "product", "cx": 650, "note": "ゴールド、正面。やや低解像度"},
-    "hidamari_hand":        {"product": "陽だまり", "kind": "worn", "cx": 700, "note": "手にはめた写真"},
-    "box_red":              {"product": "小箱", "color": "赤", "kind": "box", "cx": 585},
-    "box_pink":             {"product": "小箱", "color": "桃", "kind": "box", "cx": 610},
-    "box_yellow_ringed":    {"product": "小箱", "color": "黄", "kind": "box", "cx": 330, "lid": [330, 700, 620]},
-    "box_lightgreen_ringed":{"product": "小箱", "color": "黄緑", "kind": "box", "cx": 330, "lid": [330, 700, 620]},
-    "box_water":            {"product": "小箱", "color": "水", "kind": "box", "cx": 640},
-    "box_blue":             {"product": "小箱", "color": "青", "kind": "box", "cx": 585},
-    "logo":                 {"kind": "logo"}
+ "_note": "cx = 指輪の中心のx座標（トリミングの基準）。lid = 黒いハートの指輪（他社品）が写っているため、フタだけを切り抜く指定 [cx, cy, size]。lid がある画像は必ず lid で使う。 own:<name> はオーナーが撮影した写真（assets/own/<name>.jpg）。restricted があるものは使わない。",
+ "images": {
+  "hakurin_satin": {
+   "product": "白凛",
+   "kind": "product",
+   "cx": 880,
+   "note": "サテン布の上、横から"
+  },
+  "koigokoro_red_nails": {
+   "product": "恋心",
+   "color": "赤",
+   "kind": "held",
+   "cx": 690,
+   "note": "ネイルの指でつまむ。明るく華やか"
+  },
+  "koigokoro_red_held": {
+   "product": "恋心",
+   "color": "赤",
+   "kind": "held",
+   "cx": 600,
+   "note": "指でつまむ、箱の前"
+  },
+  "koigokoro_red_dark": {
+   "product": "恋心",
+   "color": "赤",
+   "kind": "product",
+   "cx": 585,
+   "note": "暗い背景"
+  },
+  "koigokoro_pink": {
+   "product": "恋心",
+   "color": "桃",
+   "kind": "product",
+   "cx": 585,
+   "note": "暗い背景"
+  },
+  "koigokoro_yellow": {
+   "product": "恋心",
+   "color": "黄",
+   "kind": "product",
+   "cx": 610,
+   "note": "暗い背景"
+  },
+  "koigokoro_green": {
+   "product": "恋心",
+   "color": "緑",
+   "kind": "held",
+   "cx": 610,
+   "note": "指でつまむ、茶色の背景"
+  },
+  "koigokoro_blue": {
+   "product": "恋心",
+   "color": "青",
+   "kind": "held",
+   "cx": 610,
+   "note": "指でつまむ、茶色の背景"
+  },
+  "koigokoro_purple": {
+   "product": "恋心",
+   "color": "紫",
+   "kind": "product",
+   "cx": 610,
+   "note": "暗い背景"
+  },
+  "koigokoro_white": {
+   "product": "恋心",
+   "color": "白",
+   "kind": "held",
+   "cx": 610,
+   "note": "指でつまむ、茶色の背景"
+  },
+  "minamo_side": {
+   "product": "水面",
+   "kind": "product",
+   "cx": 600,
+   "note": "グレーの布の上、斜め"
+  },
+  "minamo_close": {
+   "product": "水面",
+   "kind": "product",
+   "cx": 600,
+   "note": "グレーの布の上、寄り"
+  },
+  "minamo_hand": {
+   "product": "水面",
+   "kind": "worn",
+   "cx": 520,
+   "note": "手にはめた写真"
+  },
+  "hidamari": {
+   "product": "陽だまり",
+   "kind": "product",
+   "cx": 650,
+   "note": "ゴールド、正面。やや低解像度"
+  },
+  "hidamari_hand": {
+   "product": "陽だまり",
+   "kind": "worn",
+   "cx": 700,
+   "note": "手にはめた写真"
+  },
+  "box_red": {
+   "product": "小箱",
+   "color": "赤",
+   "kind": "box",
+   "cx": 585
+  },
+  "box_pink": {
+   "product": "小箱",
+   "color": "桃",
+   "kind": "box",
+   "cx": 610
+  },
+  "box_yellow_ringed": {
+   "product": "小箱",
+   "color": "黄",
+   "kind": "box",
+   "cx": 330,
+   "lid": [
+    330,
+    700,
+    620
+   ]
+  },
+  "box_lightgreen_ringed": {
+   "product": "小箱",
+   "color": "黄緑",
+   "kind": "box",
+   "cx": 330,
+   "lid": [
+    330,
+    700,
+    620
+   ]
+  },
+  "box_water": {
+   "product": "小箱",
+   "color": "水",
+   "kind": "box",
+   "cx": 640
+  },
+  "box_blue": {
+   "product": "小箱",
+   "color": "青",
+   "kind": "box",
+   "cx": 585
+  },
+  "logo": {
+   "kind": "logo"
+  },
+  "own:odaiba_illumination": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "お台場の夜景とイルミネーション（写真が斜め）",
+   "cx": 1008
+  },
+  "own:rainbow_bridge_blue": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "青くライトアップされたレインボーブリッジとツリー",
+   "cx": 1008
+  },
+  "own:art_blue_trees": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（青い木）",
+   "cx": 1008,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_animals": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（動物）",
+   "cx": 756,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_orca": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（シャチ・海）",
+   "cx": 756,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_sea_lines": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（海と光の線）",
+   "cx": 1008,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_forest_elephant": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（森と象）",
+   "cx": 1008,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_elephant": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（象のアップ）",
+   "cx": 756,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_people_lights": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（人が写っている）",
+   "cx": 756,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_flower_garden": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "花の展示（人が写っている）",
+   "cx": 1008,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:art_sunflowers": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "デジタルアート展示（ひまわり）",
+   "cx": 756,
+   "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
   }
+ }
 }
