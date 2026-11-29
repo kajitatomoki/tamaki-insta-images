@@ -2,9 +2,9 @@
 
 Usage: python3 -I tools/reel.py posts/<date>/reel.json   -> writes posts/<date>/reel.mp4 and reel_cover.jpg
 reel.json: {"clips": [{"img": "stock:5884606" | catalog name, "eyebrow": "...", "title": "...", "sub": "...", "dur": 3.0}, ...],
-            "cta": {"head": "...", "dur": 3.0}}
-Text sits in the upper-middle band so the Reels UI (bottom and right edge) does not cover it. No music is added
-(music cannot be attached through the API); a silent audio track is included.
+            "cta": {"head": "...", "dur": 3.0}, "music": "silent_night" | "jingle_bells" | "winter_emo" (optional, see tools/music.py)}
+Text sits in the upper-middle band so the Reels UI (bottom and right edge) does not cover it. Instagram's own music library
+cannot be attached through the API, so music comes from tools/music.py (synthesized, royalty-free); without "music" a silent track is used.
 """
 import json, pathlib, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -76,7 +76,12 @@ def build(spec_path):
         for i in range(1, len(parts)):
             lab = f"[x{i}]"; filt.append(f"{last}[{i}:v]xfade=transition=fade:duration={xf}:offset={t - xf:.2f}{lab}"); last = lab; t += parts[i][1] - xf
         total = t
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+        if spec.get("music"):
+            import music
+            wav = tmp / "music.wav"; music.write(spec["music"], total, str(wav)); audio_in = ["-i", str(wav)]
+        else:
+            audio_in = ["-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, *audio_in]
         cmd += (["-filter_complex", ";".join(filt), "-map", last] if filt else ["-map", "0:v"])
         cmd += ["-map", f"{len(parts)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
                 "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")]
