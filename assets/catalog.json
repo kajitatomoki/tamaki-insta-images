@@ -223,6 +223,87 @@
    "note": "デジタルアート展示（ひまわり）",
    "cx": 756,
    "restricted": "展示作品（他者の著作物）が写っているため、商品の宣伝には使わない。オーナーの確認待ち"
+  },
+  "own:sea_parasail_1": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "海と空とパラセーリング（横長）",
+   "cx": 1288
+  },
+  "own:sea_parasail_2": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "海と空とパラセーリング（横長）",
+   "cx": 1288
+  },
+  "own:sea_parasail_3": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "青空と雲とパラセーリング（縦長）",
+   "cx": 724
+  },
+  "own:sea_parasail_4": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "深い青空と雲（縦長）",
+   "cx": 725
+  },
+  "own:sea_parasail_5": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "青空と雲とパラセーリング（縦長）",
+   "cx": 725
+  },
+  "own:sea_parasail_6": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "パラセーリングのアップ（縦長）",
+   "cx": 724
+  },
+  "own:sea_rainbow_tilted": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "雲と虹（斜め）。右側の船の社名ロゴが入らないよう左寄せで使う",
+   "cx": 700
+  },
+  "own:sea_marina": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "青空とヨットハーバー（下に人の頭）",
+   "cx": 1008
+  },
+  "own:sea_rainbow": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "雲と虹と海。中央の船の社名ロゴが入らないよう左寄せで使う",
+   "cx": 450
+  },
+  "own:street_1": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "街並み",
+   "cx": 756,
+   "restricted": "他社の看板・車のナンバー・人が写っているため使わない"
+  },
+  "own:street_2": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "街並み",
+   "cx": 756,
+   "restricted": "他社の看板・電話番号・車が写っているため使わない"
+  },
+  "own:street_3": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "街並み",
+   "cx": 756,
+   "restricted": "他社の看板・車のナンバーが写っているため使わない"
+  },
+  "own:water_lilies": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "オオオニバスの池（斜め）",
+   "cx": 756
   }
  }
 }
