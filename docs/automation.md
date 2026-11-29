@@ -19,7 +19,9 @@
 ## 手順P：毎日19:50のカルーセル投稿（予約タスク 19:42 JST）
 1. 手順S
 2. `python3 -I tools/daily.py`（timeout 600000）。19:50まで待って、承認済みなら公開
-3. `published:` が出たら、post.json の published_id / permalink をコミット・push し、
+3. 投稿の直後に、publish.py が自動でストーリーズにも投稿する（カルーセルは story.jpg、リールは動画そのもの）。
+   `STORY_ERROR` が出ても投稿自体は成功しているので、報告に書き添えるだけでよい。
+   `published:` が出たら、post.json の published_id / permalink をコミット・push し、
    DBの該当ドキュメントを `status: "published"`, `permalink` に update（if_version 付き）。ユーザーにURLを短く報告
 4. NOT_APPROVED / NO_POST なら公開せず、その旨と、承認待ちが何件あるかを短く報告し、承認ページのURLを添える
 5. エラーなら公開されていないことを確認して報告。再実行しない
@@ -35,6 +37,7 @@
 3. 作り方
    - `docs/brand.md`（口調・素材・色名・禁止事項）と `assets/catalog.json`（使える画像）に必ず従う
    - `posts/<日付>/spec.json` を書き、`python3 -I tools/render.py posts/<日付>` で画像を作る（スライドの型は tools/render.py の先頭に説明あり）
+   - `python3 -I tools/story.py posts/<日付>` でストーリーズ用の画像（story.jpg）も作る
    - `post.json` を書く：title, scheduled（`<日付>T20:00:00+09:00`）, approved: false, version, images（render の出力名）, caption
    - キャプション：冒頭「指輪専門本舗『環』TAMAKIでございます。\n〜手の届く贅沢を〜」、12/24まではクリスマスまでの日数、
      最後に価格・小箱・購入導線・素材の一文、ハッシュタグは5個まで（Instagramの上限。超えると投稿できない。#環TAMAKI を必ず入れ、12/25まではクリスマス系を1〜2個）
