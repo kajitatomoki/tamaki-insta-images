@@ -304,6 +304,57 @@
    "owner": "オーナー撮影",
    "note": "オオオニバスの池（斜め）",
    "cx": 756
+  },
+  "own:garden_white_orchids": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "白い胡蝶蘭と紫の蘭（斜め）。左下の看板の文字が入らないよう上寄せで使う",
+   "cx": 756,
+   "cy": 705
+  },
+  "own:garden_path_moss": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "緑の小道とサルオガセ",
+   "cx": 756
+  },
+  "own:garden_purple_orchids": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "紫の蘭の花壇（斜め）",
+   "cx": 756
+  },
+  "own:garden_white_cattleya": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "白と薄紫のカトレア",
+   "cx": 756
+  },
+  "own:garden_vanda_path": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "吊るされた蘭のアーチと小道",
+   "cx": 756
+  },
+  "own:orchid_closeup": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "赤紫の胡蝶蘭のアップ",
+   "cx": 756
+  },
+  "own:garden_people": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "胡蝶蘭の温室（人が写っている）",
+   "cx": 1008,
+   "restricted": "人物（後ろ姿でも特定できるおそれ）が写っているため使わない"
+  },
+  "own:aquarium_whale_shark": {
+   "kind": "own_photo",
+   "owner": "オーナー撮影",
+   "note": "水族館のジンベエザメ（人とスマホが写っている）",
+   "cx": 1008,
+   "restricted": "水族館の展示で、施設が商用利用を制限していることが多く、人も写っているため使わない"
   }
  }
 }
