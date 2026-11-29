@@ -1,0 +1,58 @@
+{
+ "clips": [
+  {
+   "img": "stock:5859689",
+   "eyebrow": "GIFT BOX",
+   "title": "選べる小箱、6色。",
+   "sub": "全商品、お好きな色の小箱で",
+   "dur": 2.6
+  },
+  {
+   "img": "box_red",
+   "eyebrow": "GIFT BOX",
+   "title": "赤の小箱",
+   "sub": "情熱の赤で",
+   "dur": 1.6
+  },
+  {
+   "img": "box_pink",
+   "eyebrow": "GIFT BOX",
+   "title": "桃の小箱",
+   "sub": "やさしい桃色で",
+   "dur": 1.6
+  },
+  {
+   "img": "box_yellow_ringed",
+   "eyebrow": "GIFT BOX",
+   "title": "黄の小箱",
+   "sub": "陽だまりの黄色で",
+   "dur": 1.6
+  },
+  {
+   "img": "box_lightgreen_ringed",
+   "eyebrow": "GIFT BOX",
+   "title": "黄緑の小箱",
+   "sub": "若葉の黄緑で",
+   "dur": 1.6
+  },
+  {
+   "img": "box_water",
+   "eyebrow": "GIFT BOX",
+   "title": "水の小箱",
+   "sub": "澄んだ水色で",
+   "dur": 1.6
+  },
+  {
+   "img": "box_blue",
+   "eyebrow": "GIFT BOX",
+   "title": "青の小箱",
+   "sub": "夜空の青で",
+   "dur": 1.6
+  }
+ ],
+ "cta": {
+  "head": "箱の色は、ご購入時に",
+  "eyebrow": "GIFT BOX"
+ },
+ "music": "jingle_bells"
+}

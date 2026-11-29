@@ -1,0 +1,37 @@
+{
+ "clips": [
+  {
+   "img": "stock:11329",
+   "eyebrow": "SIZE GUIDE",
+   "title": "指輪のサイズ、わからない？",
+   "sub": "サプライズで贈りたい方へ",
+   "dur": 3.0
+  },
+  {
+   "img": "stock:11329",
+   "eyebrow": "方法 1",
+   "title": "内側の直径 × 3.14",
+   "sub": "お相手の指輪を測ると、円周がわかります",
+   "dur": 3.0
+  },
+  {
+   "img": "stock:11329",
+   "eyebrow": "方法 2",
+   "title": "紙ひもで指まわりを測る",
+   "sub": "付け根に巻いて、長さを測ります",
+   "dur": 3.0
+  },
+  {
+   "img": "stock:11329",
+   "eyebrow": "POINT",
+   "title": "迷ったら、大きいほうを",
+   "sub": "関節を通るかも確認を",
+   "dur": 2.6
+  }
+ ],
+ "cta": {
+  "head": "サイズに迷ったらDMで",
+  "eyebrow": "SIZE GUIDE"
+ },
+ "music": "jingle_bells"
+}

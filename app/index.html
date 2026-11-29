@@ -41,6 +41,9 @@ h1{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0;line-hei
 .slides::-webkit-scrollbar{display:none}
 .slides img{flex:0 0 78%;max-width:78%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;scroll-snap-align:start;background:#000}
 .count{font-size:12px;color:var(--muted);padding:0 14px 8px}
+.reel{display:block;width:calc(100% - 28px);max-width:340px;aspect-ratio:9/16;margin:0 14px 6px;border-radius:10px;background:#000;object-fit:cover}
+.kind{font-size:11.5px;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--gold);white-space:nowrap}
+.k-reel{color:var(--info);border-color:#2a3d57}
 .cap{margin:0 14px 12px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:7.2em;overflow:hidden;position:relative}
 .cap[data-open="true"]{max-height:none}
 .more{font:inherit;font-size:12.5px;color:var(--gold);background:none;border:0;padding:0 14px 12px;cursor:pointer;text-align:left}
@@ -64,7 +67,7 @@ details.past .list{margin-top:12px}
 <div class="wrap">
   <header>
     <div class="brandline"><div class="mark" aria-hidden="true">環</div>
-      <div><h1>環 投稿承認</h1><p class="sub">@tamakiringyubiwa ・ 毎日 20:00 に承認済みの投稿だけが公開されます</p></div></div>
+      <div><h1>環 投稿承認</h1><p class="sub">@tamakiringyubiwa ・ 毎日 19:50 カルーセル、20:10 リール。承認済みだけが公開されます</p></div></div>
     <div class="summary" id="summary"></div>
   </header>
   <div class="note" id="note">投稿を読み込んでいます…</div>
@@ -78,6 +81,8 @@ const LABEL={pending:"承認待ち",approved:"承認済み",discarded:"作り直
 const DOW=["日","月","火","水","木","金","土"];
 const $=id=>document.getElementById(id);
 const IMG_OK=/^img\/[0-9A-Za-z_\-\/.]+\.jpg$/;
+const VID_OK=/^vid\/[0-9A-Za-z_\-\/.]+\.(mp4|jpg)$/;
+const KIND={carousel:"カルーセル",reel:"リール"};
 let db=null, rows=[], busy=new Set(), openCaps=new Set();
 
 function todayJST(){const d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
@@ -90,8 +95,9 @@ function card(r){
   const head=document.createElement("div");head.className="head";
   const when=document.createElement("div");when.className="when";
   const dt=document.createElement("span");dt.className="date";dt.textContent=`${m}/${d}`;
-  const dw=document.createElement("span");dw.className="dow";dw.textContent=`（${dow}） ${r.time||"20:00"}`;
-  when.append(dt,dw);
+  const dw=document.createElement("span");dw.className="dow";dw.textContent=`（${dow}） ${r.time||"19:50"}`;
+  const kd=document.createElement("span");kd.className="kind k-"+(r.kind||"carousel");kd.textContent=KIND[r.kind]||"カルーセル";
+  when.append(dt,dw,kd);
   const pill=document.createElement("span");pill.className="pill p-"+r.status;pill.textContent=LABEL[r.status]||r.status;
   head.append(when,pill);c.append(head);
   if(r.title){const t=document.createElement("div");t.className="title";t.textContent=r.title;c.append(t)}
@@ -101,7 +107,12 @@ function card(r){
     const p=document.createElement("span");p.textContent="廃棄しました。次の作成タイミングで、この日の投稿を作り直します。";
     s.append(p,undoBtn(r,"元に戻す"));c.append(s);return c;
   }
-  if(imgs.length){
+  if(r.kind==="reel"&&typeof r.video==="string"&&VID_OK.test(r.video)){
+    const v=document.createElement("video");v.className="reel";v.src=r.video;v.controls=true;v.playsInline=true;v.preload="metadata";
+    if(typeof r.poster==="string"&&VID_OK.test(r.poster))v.poster=r.poster;
+    c.append(v);
+    const n=document.createElement("div");n.className="count";n.textContent=`リール動画 ・ ${r.music_label||"音楽つき"} ・ タップで再生`;c.append(n);
+  }else if(imgs.length){
     const sl=document.createElement("div");sl.className="slides";
     imgs.forEach((p,i)=>{const im=document.createElement("img");im.src=p;im.loading="lazy";im.alt=`${m}/${d} の投稿 ${i+1}枚目`;sl.append(im)});
     c.append(sl);
@@ -115,14 +126,14 @@ function card(r){
   }
   if(r.status==="pending"){
     const a=document.createElement("div");a.className="actions";
-    const ok=document.createElement("button");ok.className="btn approve";ok.type="button";ok.id="ok-"+r.date;ok.textContent="承認する";
-    const no=document.createElement("button");no.className="btn discard";no.type="button";no.id="no-"+r.date;no.textContent="廃棄して作り直す";
-    ok.disabled=no.disabled=busy.has(r.date)||!db;
+    const ok=document.createElement("button");ok.className="btn approve";ok.type="button";ok.id="ok-"+r.id;ok.textContent="承認する";
+    const no=document.createElement("button");no.className="btn discard";no.type="button";no.id="no-"+r.id;no.textContent="廃棄して作り直す";
+    ok.disabled=no.disabled=busy.has(r.id)||!db;
     ok.onclick=()=>decide(r,"approved");no.onclick=()=>decide(r,"discarded");
     a.append(ok,no);c.append(a);
   }else if(r.status==="approved"){
     const s=document.createElement("div");s.className="state";
-    const p=document.createElement("span");p.textContent=`${m}/${d} の ${r.time||"20:00"} に自動で投稿されます`;
+    const p=document.createElement("span");p.textContent=`${m}/${d} の ${r.time||"19:50"} に自動で投稿されます`;
     s.append(p,undoBtn(r,"承認を取り消す"));c.append(s);
   }else if(r.status==="published"){
     const s=document.createElement("div");s.className="state";
@@ -132,22 +143,23 @@ function card(r){
   }
   return c;
 }
-function undoBtn(r,label){const b=document.createElement("button");b.className="undo";b.type="button";b.id="undo-"+r.date;b.textContent=label;b.disabled=busy.has(r.date)||!db;b.onclick=()=>decide(r,"pending");return b}
+function undoBtn(r,label){const b=document.createElement("button");b.className="undo";b.type="button";b.id="undo-"+r.id;b.textContent=label;b.disabled=busy.has(r.id)||!db;b.onclick=()=>decide(r,"pending");return b}
 
 async function decide(r,status){
-  if(!db||busy.has(r.date))return;
-  busy.add(r.date);render();
+  if(!db||busy.has(r.id))return;
+  busy.add(r.id);render();
   try{
-    await db.collection("posts").doc(r.date).update({status,decidedAt:new Date().toISOString(),decidedVersion:r.version??null});
+    await db.collection("posts").doc(r.id).update({status,decidedAt:new Date().toISOString(),decidedVersion:r.version??null});
     toast(status==="approved"?"承認しました":status==="discarded"?"廃棄しました。作り直します":"元に戻しました");
   }catch(e){toast("保存できませんでした。通信を確認して、もう一度押してください")}
-  finally{busy.delete(r.date);render()}
+  finally{busy.delete(r.id);render()}
 }
 
 function render(){
   const today=todayJST();
-  const up=rows.filter(r=>r.status!=="published"&&r.date>=today).sort((a,b)=>a.date<b.date?-1:1);
-  const past=rows.filter(r=>r.status==="published"||r.date<today).sort((a,b)=>a.date<b.date?1:-1);
+  const key=r=>r.date+(r.kind==="reel"?"2":"1");
+  const up=rows.filter(r=>r.status!=="published"&&r.date>=today).sort((a,b)=>key(a)<key(b)?-1:1);
+  const past=rows.filter(r=>r.status==="published"||r.date<today).sort((a,b)=>key(a)<key(b)?1:-1);
   const cnt={pending:0,approved:0,discarded:0};up.forEach(r=>{if(cnt[r.status]!=null)cnt[r.status]++});
   const sm=$("summary");sm.replaceChildren();
   [["pending","承認待ち"],["approved","承認済み"],["discarded","作り直し中"]].forEach(([k,l])=>{const p=document.createElement("span");p.className="pill p-"+k;p.textContent=`${l} ${cnt[k]}`;sm.append(p)});
@@ -165,7 +177,7 @@ render();
   db=d;render();
   const timer=setTimeout(()=>note("投稿データにまだつながりません。表示が古い可能性があります。"),10000);
   db.collection("posts").onSnapshot(s=>{
-    rows=s.docs.map(x=>({date:x.id,...x.data()})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date));
+    rows=s.docs.map(x=>{const d=x.data()||{};return {...d,id:x.id,date:typeof d.date==="string"?d.date:x.id.slice(0,10)}}).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date));
     if(!s.metadata.fromCache){clearTimeout(timer);note("")}
     render();
   },e=>{clearTimeout(timer);note("投稿データを読み込めませんでした。ページを開き直してください。","err")});

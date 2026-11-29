@@ -1,0 +1,29 @@
+{
+ "clips": [
+  {
+   "img": "stock:5884606",
+   "eyebrow": "HAKURIN",
+   "title": "聖夜を照らす、ひと粒。",
+   "sub": "一粒石の指輪「白凛」",
+   "dur": 3.0
+  },
+  {
+   "img": "hakurin_satin",
+   "eyebrow": "HAKURIN",
+   "title": "凛とした輝き",
+   "sub": "六本の爪で支える、大きな一粒",
+   "dur": 2.6
+  },
+  {
+   "img": "stock:8508889",
+   "eyebrow": "SILENT NIGHT",
+   "title": "静かな夜に、凛とした輝きを。",
+   "sub": "",
+   "dur": 3.0
+  }
+ ],
+ "cta": {
+  "head": "聖なる夜の贈り物に"
+ },
+ "music": "silent_night"
+}

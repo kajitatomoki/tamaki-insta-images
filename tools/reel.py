@@ -26,13 +26,16 @@ def ct(d, y, t, f, fill, spacing=0):
         for c, w in zip(t, ws): d.text((x, y), c, font=f, fill=fill); x += w + spacing
     else: d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=fill)
 
+def EB(t, size=36):
+    return R.LAT(size) if all(ord(ch) < 128 for ch in t) else R.MINM(size - 4)
+
 def still(c):
     if not c["img"].startswith("stock:"):
         # product photo: keep it whole in a centered square over a blurred, darkened copy of itself
         from PIL import ImageFilter
         bg = R.crop(c["img"], W, H).filter(ImageFilter.GaussianBlur(28)); im = Image.blend(bg, Image.new("RGB", (W, H), R.BG), 0.55)
         sq = R.crop(c["img"], 960, 960); im.paste(sq, ((W - 960) // 2, 250)); d = ImageDraw.Draw(im)
-        if c.get("eyebrow"): ct(d, 1290, c["eyebrow"], R.LAT(36), R.GOLD, spacing=8)
+        if c.get("eyebrow"): ct(d, 1290, c["eyebrow"], EB(c["eyebrow"]), R.GOLD, spacing=8)
         if c.get("title"):
             f = R.MIN(72) if d.textlength(c["title"], font=R.MIN(72)) < W - 140 else R.MIN(58); ct(d, 1350, c["title"], f, R.CREAM)
         if c.get("sub"): ct(d, 1460, c["sub"], R.MINM(38), R.CREAM, spacing=1)
@@ -40,7 +43,7 @@ def still(c):
     im = R.crop(c["img"], W, H, c.get("zoom", 1.0)); im = Image.blend(im, Image.new("RGB", (W, H), R.BG), c.get("dim", 0.12))
     if c.get("title"):
         im = shade(im); d = ImageDraw.Draw(im)
-        if c.get("eyebrow"): ct(d, 1010, c["eyebrow"], R.LAT(36), R.GOLD, spacing=8)
+        if c.get("eyebrow"): ct(d, 1010, c["eyebrow"], EB(c["eyebrow"]), R.GOLD, spacing=8)
         f = R.MIN(72) if d.textlength(c["title"], font=R.MIN(72)) < W - 140 else R.MIN(58)
         ct(d, 1070, c["title"], f, R.CREAM)
         if c.get("sub"): ct(d, 1180, c["sub"], R.MINM(38), R.CREAM, spacing=1)
@@ -49,7 +52,7 @@ def still(c):
 def cta(c):
     im = Image.new("RGB", (W, H), R.BG); d = ImageDraw.Draw(im)
     im.paste(R.load("logo").resize((520, 520), Image.LANCZOS), ((W - 520) // 2, 330))
-    ct(d, 940, c.get("eyebrow", "MERRY CHRISTMAS"), R.LAT(38), R.GOLD, spacing=8)
+    ct(d, 940, c.get("eyebrow", "MERRY CHRISTMAS"), EB(c.get("eyebrow", "MERRY CHRISTMAS"), 38), R.GOLD, spacing=8)
     ct(d, 1010, c.get("head", "聖なる夜の贈り物に"), R.MIN(64), R.CREAM)
     ct(d, 1120, "全商品 一律 2,000円", R.MINM(46), R.GOLD)
     ct(d, 1200, "ご購入はプロフィールのリンクから", R.MINM(38), R.CREAM)
@@ -86,6 +89,9 @@ def build(spec_path):
         cmd += ["-map", f"{len(parts)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
                 "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out / "reel.mp4")]
         subprocess.run(cmd, check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / "reel.mp4"), "-vf", "scale=540:960", "-c:v", "libx264",
+                        "-crf", "30", "-preset", "medium", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(out / "reel_preview.mp4")], check=True)
+        Image.open(out / "reel_cover.jpg").resize((540, 960), Image.LANCZOS).save(out / "reel_cover_small.jpg", quality=80)
     print(f"{out/'reel.mp4'} {total:.1f}s")
 
 if __name__ == "__main__":

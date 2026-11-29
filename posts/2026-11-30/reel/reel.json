@@ -1,0 +1,65 @@
+{
+ "clips": [
+  {
+   "img": "stock:3023415",
+   "eyebrow": "KOIGOKORO",
+   "title": "恋心、7つの色。",
+   "sub": "あなたは何色が好き？",
+   "dur": 2.6
+  },
+  {
+   "img": "koigokoro_red_dark",
+   "eyebrow": "KOIGOKORO",
+   "title": "赤",
+   "sub": "情熱と、まっすぐな想い",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_pink",
+   "eyebrow": "KOIGOKORO",
+   "title": "桃",
+   "sub": "やさしさと、恋のときめき",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_yellow",
+   "eyebrow": "KOIGOKORO",
+   "title": "黄",
+   "sub": "明るさと、しあわせ",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_green",
+   "eyebrow": "KOIGOKORO",
+   "title": "緑",
+   "sub": "やすらぎと、新しいはじまり",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_blue",
+   "eyebrow": "KOIGOKORO",
+   "title": "青",
+   "sub": "誠実さと、変わらぬ信頼",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_purple",
+   "eyebrow": "KOIGOKORO",
+   "title": "紫",
+   "sub": "気品と、神秘",
+   "dur": 1.5
+  },
+  {
+   "img": "koigokoro_white",
+   "eyebrow": "KOIGOKORO",
+   "title": "白",
+   "sub": "純粋さと、澄んだ輝き",
+   "dur": 1.5
+  }
+ ],
+ "cta": {
+  "head": "あなたは何色が好き？",
+  "eyebrow": "KOIGOKORO"
+ },
+ "music": "jingle_bells"
+}

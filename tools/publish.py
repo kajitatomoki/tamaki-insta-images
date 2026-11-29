@@ -22,8 +22,8 @@ def call(method, path, **params):
     except urllib.error.HTTPError as e:
         sys.exit(f"API error {e.code} on {path}: {e.read().decode()}")
 
-def wait_ready(cid):
-    for _ in range(30):
+def wait_ready(cid, tries=30):
+    for _ in range(tries):
         st = call("GET", cid, fields="status_code,status")
         if st.get("status_code") == "FINISHED":
             return
@@ -41,16 +41,22 @@ def main():
         sys.exit("caption has more than 5 hashtags (Instagram limit); fix the caption first")
     if post.get("published_id"):
         sys.exit(f"already published: {post.get('permalink')}")
-    urls = [f"{RAW}/{folder.as_posix()}/{name}" for name in post["images"]]
-    children = []
-    for u in urls:
-        c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true")["id"]
-        wait_ready(c); children.append(c)
-    parent = call("POST", f"{IG_USER}/media", media_type="CAROUSEL",
-                  children=",".join(children), caption=post["caption"])["id"]
-    wait_ready(parent)
+    if post.get("type") == "reel":
+        params = dict(media_type="REELS", video_url=f"{RAW}/{folder.as_posix()}/{post['video']}", caption=post["caption"], share_to_feed="true")
+        if post.get("cover"): params["cover_url"] = f"{RAW}/{folder.as_posix()}/{post['cover']}"
+        parent = call("POST", f"{IG_USER}/media", **params)["id"]
+        wait_ready(parent, tries=60); n = "reel"
+    else:
+        urls = [f"{RAW}/{folder.as_posix()}/{name}" for name in post["images"]]
+        children = []
+        for u in urls:
+            c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true")["id"]
+            wait_ready(c); children.append(c)
+        parent = call("POST", f"{IG_USER}/media", media_type="CAROUSEL",
+                      children=",".join(children), caption=post["caption"])["id"]
+        wait_ready(parent); n = f"{len(children)} images"
     if dry:
-        print(f"dry run OK: carousel container {parent} with {len(children)} images (not published)")
+        print(f"dry run OK: container {parent} with {n} (not published)")
         return
     pub = call("POST", f"{IG_USER}/media_publish", creation_id=parent)["id"]
     link = call("GET", pub, fields="permalink").get("permalink")

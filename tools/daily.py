@@ -4,7 +4,8 @@ Runs once a day shortly before 20:00 JST. Finds posts/<today JST>/post.json and,
 only if it is marked "approved": true and not yet published, waits until the
 scheduled time and publishes it with tools/publish.py.
 
-Usage: python3 tools/daily.py [--date YYYY-MM-DD] [--dry-run] [--no-wait]
+Usage: python3 tools/daily.py [--date YYYY-MM-DD] [--kind reel] [--dry-run] [--no-wait]
+(carousel: posts/<date>/post.json at 19:50; reel: posts/<date>/reel/post.json at 20:10)
 """
 import datetime as dt, json, pathlib, subprocess, sys, time
 
@@ -16,7 +17,8 @@ def main():
     today = dt.datetime.now(JST).date().isoformat()
     if "--date" in args:
         today = args[args.index("--date") + 1]
-    folder = ROOT / "posts" / today
+    reel = "--kind" in args and args[args.index("--kind") + 1] == "reel"
+    folder = ROOT / "posts" / today / ("reel" if reel else "")
     pj = folder / "post.json"
     if not pj.exists():
         print(f"NO_POST: {today} has no prepared post"); return
@@ -32,7 +34,7 @@ def main():
             sys.exit(f"TOO_EARLY: scheduled {when.isoformat()}, {int(wait)}s away")
         print(f"waiting {int(wait)}s until {when.isoformat()}", flush=True)
         time.sleep(wait)
-    cmd = [sys.executable, "-I", str(ROOT / "tools/publish.py"), f"posts/{today}"]
+    cmd = [sys.executable, "-I", str(ROOT / "tools/publish.py"), f"posts/{today}" + ("/reel" if reel else "")]
     if "--dry-run" in args:
         cmd.append("--dry-run")
     sys.exit(subprocess.call(cmd, cwd=ROOT))

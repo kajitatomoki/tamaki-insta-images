@@ -36,6 +36,9 @@ SIZE = {"h": lambda: MIN(60), "m": lambda: MINM(34), "s": lambda: MINM(30), "l":
 
 STOCK = ROOT / "assets/stock"
 
+def EB(t, size=32):
+    return LAT(size) if all(ord(ch) < 128 for ch in t) else MINM(size - 2)
+
 def load(name):
     if name.startswith("stock:"): return Image.open(STOCK / f"{name[6:]}.jpg").convert("RGB")
     return Image.open(SRC / f"{name}.jpg").convert("RGB")
@@ -89,7 +92,7 @@ def chip(d, date, y):
 def s_cover(s, date):
     im = fade(crop(s["img"], W, H), 0.46, 250); d = ImageDraw.Draw(im)
     if s.get("countdown", True): chip(d, date, 70)
-    ctext(d, 960, s.get("eyebrow", "CHRISTMAS GIFT"), LAT(32), GOLD, spacing=8)
+    ctext(d, 960, s.get("eyebrow", "CHRISTMAS GIFT"), EB(s.get("eyebrow", "CHRISTMAS GIFT"), 32), GOLD, spacing=8)
     ctext(d, 1010, s["title"], fit(d, s["title"]), CREAM)
     d.line([(W / 2 - 40, 1112), (W / 2 + 40, 1112)], fill=GOLD, width=2)
     ctext(d, 1134, s.get("sub", ""), MINM(34), CREAM, spacing=1)
@@ -97,7 +100,7 @@ def s_cover(s, date):
 
 def s_photo(s, date):
     im = fade(crop(s["img"], W, H, s.get("zoom", 1.0), s.get("cy")), 0.58, 240); d = ImageDraw.Draw(im)
-    if s.get("eyebrow"): ctext(d, 1030, s["eyebrow"], LAT(30), GOLD, spacing=8)
+    if s.get("eyebrow"): ctext(d, 1030, s["eyebrow"], EB(s["eyebrow"], 30), GOLD, spacing=8)
     ctext(d, 1078, s["title"], fit(d, s["title"], (60, 52, 46)), CREAM)
     if s.get("sub"): ctext(d, 1178, s["sub"], MINM(30), CREAM, spacing=1)
     sparkle(d, [(W - 90, 90, 26), (W - 150, 150, 12), (90, 140, 16)]); brand(d); return im
@@ -121,7 +124,7 @@ def s_pair(s, date):
 def s_grid(s, date):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     if s.get("countdown", True): chip(d, date, 70)
-    ctext(d, 170, s.get("eyebrow", ""), LAT(32), GOLD, spacing=6); ctext(d, 225, s["title"], fit(d, s["title"], (72, 64, 56)), CREAM)
+    ctext(d, 170, s.get("eyebrow", ""), EB(s.get("eyebrow", ""), 32), GOLD, spacing=6); ctext(d, 225, s["title"], fit(d, s["title"], (72, 64, 56)), CREAM)
     imgs = s["imgs"]; n = len(imgs); per = 3 if n in (3, 5, 6, 9) else 4 if n in (4, 7, 8) else 2
     rows = [imgs[i:i + per] for i in range(0, n, per)]; t = min(300, (W - 120 - (per - 1) * 16) // per); y = 360
     for row in rows:
@@ -156,7 +159,7 @@ def s_sizetable(s, date):
 def s_cta(s, date):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
     im.paste(load("logo").resize((420, 420), Image.LANCZOS), ((W - 420) // 2, 120)); y = 600
-    ctext(d, y, s.get("eyebrow", "MERRY CHRISTMAS"), LAT(32), GOLD, spacing=8); y += 70
+    ctext(d, y, s.get("eyebrow", "MERRY CHRISTMAS"), EB(s.get("eyebrow", "MERRY CHRISTMAS"), 32), GOLD, spacing=8); y += 70
     for t, f, c, gap in [(s.get("head", "聖なる夜の贈り物に"), MIN(56), CREAM, 100), ("全商品 一律 2,000円", MINM(40), GOLD, 80),
                          ("お好きな色の小箱に入れてお届けいたします", MINM(30), CREAM, 60), ("ご購入はプロフィールのリンクから", MINM(32), CREAM, 60)]:
         ctext(d, y, t, f, c); y += gap
@@ -167,7 +170,7 @@ def s_scene(s, date):
     im = crop(s["img"], W, H, s.get("zoom", 1.0), s.get("cy"))
     im = Image.blend(im, Image.new("RGB", (W, H), BG), s.get("dim", 0.3)); im = fade(im, 0.5, 248); d = ImageDraw.Draw(im)
     if s.get("countdown"): chip(d, date, 70)
-    if s.get("eyebrow"): ctext(d, 1000, s["eyebrow"], LAT(32), GOLD, spacing=8)
+    if s.get("eyebrow"): ctext(d, 1000, s["eyebrow"], EB(s["eyebrow"], 32), GOLD, spacing=8)
     ctext(d, 1050, s["title"], fit(d, s["title"], (64, 56, 50)), CREAM)
     if s.get("sub"): ctext(d, 1160, s["sub"], MINM(32), CREAM, spacing=1)
     brand(d); return im
