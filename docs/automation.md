@@ -1,7 +1,9 @@
 # 自動運用の手順（Claude 用）
 
 承認ページ：https://claude.ai/artifact/R8hFySwz19sxhvuERVsHWm
-（データベースの `posts` コレクション。ドキュメントIDは日付 `YYYY-MM-DD`）
+（データベースの `posts` コレクション。カルーセルはドキュメントID `YYYY-MM-DD`、リールは `YYYY-MM-DD_reel`）
+- カルーセル：`posts/<日付>/post.json`、毎日 19:50
+- リール：`posts/<日付>/reel/post.json`（`type: "reel"`）、毎日 20:10
 
 ## 状態の決まり
 - データベースの `status` が承認の正：`pending`（承認待ち）/ `approved`（承認済み）/ `discarded`（廃棄＝作り直し）/ `published`（投稿済み）
@@ -12,15 +14,18 @@
 ## 手順S：DB → リポジトリの同期（毎回最初にやる）
 1. `git -C /home/user/tamaki-insta-images pull --ff-only`（無ければ clone）
 2. ArtifactData `list`（collection `posts`, limit 100, out_dir をスクラッチパッドに）で全件取得
-3. 各日付について post.json の `approved` を上の決まりで更新（published の日は触らない）。変更があればコミットして push
+3. 各ドキュメントについて、対応する post.json（`_reel` は reel/post.json）の `approved` を上の決まりで更新（published は触らない）。変更があればコミットして push
 
-## 手順P：毎日20時の投稿（予約タスク 19:52 JST）
+## 手順P：毎日19:50のカルーセル投稿（予約タスク 19:42 JST）
 1. 手順S
-2. `python3 -I tools/daily.py`（timeout 600000）。20:00まで待って、承認済みなら公開
+2. `python3 -I tools/daily.py`（timeout 600000）。19:50まで待って、承認済みなら公開
 3. `published:` が出たら、post.json の published_id / permalink をコミット・push し、
    DBの該当ドキュメントを `status: "published"`, `permalink` に update（if_version 付き）。ユーザーにURLを短く報告
 4. NOT_APPROVED / NO_POST なら公開せず、その旨と、承認待ちが何件あるかを短く報告し、承認ページのURLを添える
 5. エラーなら公開されていないことを確認して報告。再実行しない
+
+## 手順R：毎日20:10のリール投稿（予約タスク 20:02 JST）
+手順Pと同じ。ただし 2 は `python3 -I tools/daily.py --kind reel`、3 のDBドキュメントは `<日付>_reel`、post.json は reel/post.json。
 
 ## 手順G：毎朝の作成（予約タスク 09:21 JST）
 1. 手順S
@@ -42,9 +47,16 @@
    - 前後の日と同じ商品・同じ表紙画像が続かないようにする。廃棄された投稿の作り直しは、前の版と違う切り口・画像にする
    - 12/26以降は年末年始（自分へのご褒美、新年、成人式など）に切り替える
    - 作った画像を一度見て（一覧画像を作って Read）、文字の重なりや読みにくさがないか確認する
+3b. リールも同じ範囲で作る（`posts/<日付>/reel/` が無い日、またはDBの `<日付>_reel` が discarded の日）
+   - `reel.json` を書き（clips：季節の写真 `stock:<id>` と商品写真を交互に、各2.5〜3秒、合計10〜15秒。cta 付き）、
+     `music` は 12/25 までは silent_night と jingle_bells を交互、12/26 以降は winter_emo
+   - `python3 -I tools/reel.py posts/<日付>/reel/reel.json` で reel.mp4 / reel_cover.jpg / プレビューを作る
+   - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T20:10:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）
+   - 動画から数コマ切り出して（ffmpeg -ss）文字の重なりや文字化けがないか見る
 4. コミットして push。新しい投稿ごとに `python3 -I tools/publish.py posts/<日付> --dry-run` で Instagram 側の確認を通す
 5. `python3 -I tools/app_rows.py` の出力で、承認ページを更新する
    - Artifact publish：file_path `/home/user/tamaki-insta-images/app/index.html`, url は上の承認ページ, root `/home/user/tamaki-insta-images`,
-     files は出力の files（新しく作った日付の分だけでよい）
-   - DB：作った/作り直した日付のドキュメントを set（既存は if_version 付き）。status は `pending`、decidedAt/decidedVersion は消す
+     files は出力の files そのまま（null は古い日付・古い版の削除。overwrite_unread にその null のパスを並べる）。
+     publish が成功したら `python3 -I tools/app_rows.py --record` を実行して app/published.json をコミット
+   - DB：作った/作り直したドキュメント（カルーセルは日付、リールは `日付_reel`）を set（既存は if_version 付き）。status は `pending`、decidedAt/decidedVersion は消す
 6. ユーザーに短く報告：新しく作った日付と内容、承認待ちの件数、承認ページのURL
