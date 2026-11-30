@@ -70,3 +70,10 @@
      publish が成功したら `python3 -I tools/app_rows.py --record` を実行して app/published.json をコミット
    - DB：作った/作り直したドキュメント（カルーセルは日付、リールは `日付_reel`）を set（既存は if_version 付き）。status は `pending`、decidedAt/decidedVersion は消す
 6. ユーザーに短く報告：新しく作った日付と内容、承認待ちの件数、承認ページのURL
+
+## 動画スタイルの素材（外部リポジトリ、/home/user/ext/ に clone。無ければ git clone --depth 1 し直す）
+- Lemo-Opuscar（https://github.com/lemomo-ai/lemo-opuscar）：約60種の映像スタイル（STYLE.md）とコードの見本。作った映像は商用OK・クレジット不要。
+  ただし Markdown のガイド自体は CC BY-NC（ガイドの文章を投稿に転載しない）。Clawd（Anthropicのキャラ）や他社のロゴ・UIが出る見本は使わない
+- MG Styles 15（https://github.com/Vincentwei1021/mg-styles-15）：15種のモーショングラフィックスのプロンプトとコード（MIT）
+- ClaudeAnimationBase（https://github.com/JohnHeibel/ClaudeAnimationBase）：p5.js + p5.brush の手描き水彩アニメ（MIT）。
+  見本のキャラは Clawd（Anthropicのキャラクター）なので、環の投稿では必ずオリジナルのキャラに差し替える。GPUが無いと書き出しが遅いので水彩の塗りは控えめに
