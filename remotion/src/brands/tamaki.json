@@ -1,0 +1,58 @@
+{
+ "slug": "tamaki",
+ "name": "指輪専門本舗『環』TAMAKI",
+ "tagline": "〜手の届く贅沢を〜",
+ "colors": {
+  "primary": "#0E0D0B",
+  "accent": "#D4B67A",
+  "light": "#F2EADB",
+  "text_on_primary": "#F2EADB",
+  "text_on_accent": "#0E0D0B",
+  "extra": {}
+ },
+ "fonts": {
+  "heading": {
+   "family": "Shippori Mincho",
+   "source": "local",
+   "files": [
+    "fonts/ShipporiMincho-SemiBold.ttf",
+    "fonts/ShipporiMincho-Medium.ttf"
+   ]
+  },
+  "body": {
+   "family": "Shippori Mincho Body",
+   "source": "local",
+   "files": [
+    "fonts/ShipporiMincho-Medium.ttf"
+   ]
+  }
+ },
+ "logos": {
+  "mark_on_dark": "brands/tamaki/logo.jpg",
+  "mark_on_light": "brands/tamaki/logo.jpg"
+ },
+ "motion": "calm",
+ "tone": {
+  "preset": "premium",
+  "label": "Premium, restrained",
+  "loudness": "quiet",
+  "overshoot": false,
+  "shake": false,
+  "scene_tone": "calm",
+  "scene_tones": [
+   "calm",
+   "deadpan",
+   "cinematic"
+  ],
+  "full_scenes_max": 1,
+  "transitions": [
+   "cut",
+   "fade"
+  ],
+  "flash_max": 0,
+  "whip_max": 0,
+  "sfx": "sparse"
+ },
+ "subtitles_default": "accent",
+ "style_default": "marker"
+}

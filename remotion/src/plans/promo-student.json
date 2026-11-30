@@ -1,0 +1,154 @@
+{
+ "id": "promo-student",
+ "duration": 20.0,
+ "inserts": [],
+ "scenes": [
+  {
+   "id": "c01",
+   "type": "hook",
+   "mode": "full",
+   "variant": "stack",
+   "start": 0.0,
+   "dur": 3.0,
+   "source": {
+    "kind": "brief",
+    "ref": "オーナー方針：学生の彼氏がセンスがいいと思ってもらえるプレゼント"
+   },
+   "transition_in": "fade",
+   "transition_out": "fade",
+   "sound": "hit",
+   "tone": "calm",
+   "text": {
+    "lines": [
+     "お小遣いでも、",
+     "センスいい指輪。"
+    ],
+    "accent": "センス"
+   },
+   "hide_subtitles": true
+  },
+  {
+   "id": "c02",
+   "type": "ui",
+   "mode": "full",
+   "start": 3.0,
+   "dur": 4.0,
+   "source": {
+    "kind": "brief",
+    "ref": "オーナー方針"
+   },
+   "transition_in": "fade",
+   "transition_out": "fade",
+   "tone": "calm",
+   "text": {
+    "lines": [
+     "今年のクリスマス、彼女に指輪を。"
+    ],
+    "accent": "指輪"
+   },
+   "interaction": {
+    "kind": "tap",
+    "target": [
+     0.5,
+     0.5
+    ],
+    "t": 4.6
+   },
+   "media": {
+    "file": "promo-student/inserts/ring_red.jpg",
+    "kind": "image",
+    "aspect": 1.0017123287671232
+   },
+   "hide_subtitles": true
+  },
+  {
+   "id": "c03",
+   "type": "list",
+   "mode": "full",
+   "start": 7.0,
+   "dur": 5.5,
+   "source": {
+    "kind": "brand",
+    "ref": "docs/brand.md 商品・ペルソナ"
+   },
+   "transition_in": "fade",
+   "transition_out": "fade",
+   "sound": "card",
+   "tone": "calm",
+   "text": {
+    "lines": [
+     "彼女のタイプで選ぶ"
+    ]
+   },
+   "items": [
+    {
+     "text": "かわいい系に　恋心（桃）",
+     "t": 7.6
+    },
+    {
+     "text": "大人っぽい系に　白凛",
+     "t": 8.4
+    },
+    {
+     "text": "クール系に　恋心（青）",
+     "t": 9.2
+    },
+    {
+     "text": "華やか系に　陽だまり",
+     "t": 10.0
+    }
+   ],
+   "hide_subtitles": true
+  },
+  {
+   "id": "c04",
+   "type": "stat",
+   "mode": "full",
+   "start": 12.5,
+   "dur": 3.5,
+   "value": {
+    "from": 0,
+    "to": 2,
+    "suffix": ",000円",
+    "decimals": 0
+   },
+   "source": {
+    "kind": "brand",
+    "ref": "docs/brand.md 価格：全商品 一律2,000円"
+   },
+   "transition_in": "fade",
+   "transition_out": "fade",
+   "sound": "bell",
+   "tone": "calm",
+   "text": {
+    "lines": [
+     "全商品 一律"
+    ]
+   },
+   "hide_subtitles": true
+  },
+  {
+   "id": "c05",
+   "type": "cta",
+   "mode": "full",
+   "variant": "bio",
+   "start": 16.0,
+   "dur": 4.0,
+   "source": {
+    "kind": "brand",
+    "ref": "docs/brand.md 小箱・導線"
+   },
+   "transition_in": "fade",
+   "transition_out": "fade",
+   "sound": "tap",
+   "tone": "calm",
+   "text": {
+    "lines": [
+     "ご購入はプロフィールのリンクから",
+     "お好きな色の小箱でお届けします"
+    ]
+   },
+   "hide_subtitles": true
+  }
+ ]
+}

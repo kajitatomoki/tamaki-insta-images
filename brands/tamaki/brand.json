@@ -1,0 +1,72 @@
+{
+ "schema": 2,
+ "slug": "tamaki",
+ "name": "指輪専門本舗『環』TAMAKI",
+ "description": "",
+ "language": "ja",
+ "colors": {
+  "primary": "#0E0D0B",
+  "accent": "#D4B67A",
+  "light": "#F2EADB",
+  "text_on_primary": "#F2EADB",
+  "text_on_accent": "#0E0D0B",
+  "extra": {}
+ },
+ "fonts": {
+  "heading": {
+   "family": "Shippori Mincho",
+   "source": "local",
+   "files": [
+    "fonts/ShipporiMincho-SemiBold.ttf",
+    "fonts/ShipporiMincho-Medium.ttf"
+   ]
+  },
+  "body": {
+   "family": "Shippori Mincho Body",
+   "source": "local",
+   "files": [
+    "fonts/ShipporiMincho-Medium.ttf"
+   ]
+  }
+ },
+ "logos": {
+  "mark_on_dark": "assets/logo.jpg",
+  "mark_on_light": "assets/logo.jpg"
+ },
+ "lut": null,
+ "tagline": "〜手の届く贅沢を〜",
+ "guide": null,
+ "rules": "rules.md",
+ "styles": {
+  "default": "marker",
+  "allowed": [
+   "marker",
+   "brand",
+   "minimal",
+   "editorial",
+   "bold"
+  ]
+ },
+ "subtitles_default": "accent",
+ "motion": null,
+ "tone": {
+  "preset": "premium"
+ },
+ "voice": "",
+ "forbidden_imagery": [],
+ "forbidden_imagery_en": [],
+ "cta_library": null,
+ "asset_verdicts": null,
+ "approver": "brand owner (to confirm)",
+ "account": "business",
+ "music_policy": "do not burn in without a commercial license; pick the track in the app when publishing",
+ "memes_policy": "strict",
+ "inserts": {},
+ "brandbook": [],
+ "fonts_found": null,
+ "examples": [],
+ "derived": [],
+ "created": "2026-11-30",
+ "updated": "2026-11-30",
+ "last_used": null
+}
