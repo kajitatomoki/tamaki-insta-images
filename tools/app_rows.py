@@ -11,7 +11,9 @@ from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JST = dt.timezone(dt.timedelta(hours=9)); PUB = ROOT / "app/published.json"
-MUSIC = {"silent_night": "きよしこの夜（オルゴール）", "jingle_bells": "ジングルベル（オルゴール）", "winter_emo": "オリジナル曲（オルゴール）"}
+MUSIC = {"silent_night": "きよしこの夜（オルゴール）", "jingle_bells": "ジングルベル（オルゴール）", "winter_emo": "オリジナル曲（オルゴール）",
+         "piano_emo": "ピアノ（オリジナル）", "lofi_chill": "ローファイ（オリジナル）", "pop_bright": "ポップ（オリジナル）"}
+STYLE = {"photo": "写真スタイル", "reelsmaker": "文字アニメ（IT Reelsmaker）", "animation": "手描きアニメ"}
 
 def thumbs(folder, images):
     t = folder / "thumbs"; t.mkdir(exist_ok=True)
@@ -36,7 +38,7 @@ def main():
                "time": p["scheduled"][11:16], "permalink": p.get("permalink", "")}
         if reel:
             base = f"vid/{date}/v{ver}"; m = {f"{base}/reel.mp4": folder / "reel_preview.mp4", f"{base}/cover.jpg": folder / "reel_cover_small.jpg"}
-            row.update(video=f"{base}/reel.mp4", poster=f"{base}/cover.jpg", images=[], music_label=MUSIC.get(p.get("music"), "音楽つき"),
+            row.update(video=f"{base}/reel.mp4", poster=f"{base}/cover.jpg", images=[], music_label=STYLE.get(p.get("style"), "写真スタイル") + " ・ " + MUSIC.get(p.get("music"), "音楽つき"),
                        tiktok_caption=p.get("tiktok_caption", ""),
                        download=f"https://raw.githubusercontent.com/kajitatomoki/tamaki-insta-images/main/posts/{date}/reel/reel.mp4")
         else:
