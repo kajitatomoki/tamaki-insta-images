@@ -52,13 +52,14 @@
     G.rrect(ctx, bx - bw / 2, by - bh / 2, bw, bh, 40 * K, { fill: CREAM, lw: 4, seed: 12 });
     const shown = t >= ev.found;
     if (shown) {
-      const p = ease.outBack(clamp((t - ev.found) / 0.35), 2);
+      const p = 1;
       const iw = 560 * K * p, ih = 350 * K * p;
       ctx.save(); ctx.beginPath(); ctx.rect(bx - iw / 2, by - bh / 2 + 40 * K, iw, ih); ctx.clip();
       ctx.drawImage(ringImg, 0, 120, ringImg.width, ringImg.width * 0.75, bx - iw / 2, by - bh / 2 + 40 * K, iw, ih); ctx.restore();
       G.text(ctx, '全商品 一律 2,000円', bx, by + bh / 2 - 60 * K, { size: 46 * K, fam: JP, color: INK, align: 'center', alpha: clamp((t - ev.found - 0.2) / 0.3) });
       const f = Math.exp(-(t - ev.found) * 6);
       if (f > 0.02) G.rays(ctx, bx, by - 40 * K, { n: 14, r0: 200 * K, r1: 330 * K, color: GOLD, lw: 6, alpha: f, spin: 0 });
+      const fl = Math.exp(-(t - ev.found) * 14); if (fl > 0.02) { ctx.fillStyle = `rgba(255,250,235,${0.8 * fl})`; ctx.fillRect(bx - bw / 2, by - bh / 2, bw, bh); }
     } else {
       G.text(ctx, '…？', bx, by + 20 * K, { size: 90 * K, fam: JP, color: INK, align: 'center' });
     }
