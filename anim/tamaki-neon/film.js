@@ -8,7 +8,7 @@
   const PINK = '#FF4F8B', BLUE = '#4FC3FF', GOLD = '#FFC86B', RED = '#FF5A3C';
 
   // a strike: flicker for 0.18 s, then steady with a slow hum
-  const lit = (t, t0) => { if (t < t0) return 0; const a = t - t0; if (a < 0.18) return [1, 0.2, 1, 0, 1, 0.5, 1][Math.floor(a / 0.026)] ?? 1; return 0.92 + 0.08 * Math.sin(t * 9 + t0); };
+  const lit = (t, t0) => { if (t < t0) return 0; const a = t - t0; if (a < 0.1) return 1; if (a < 0.2) return 0.45; if (a < 0.24) return 1; if (a < 0.28) return 0.7; return 0.92 + 0.08 * Math.sin(t * 9 + t0); };
 
   function glowStroke(ctx, path, color, k, lw = 10) {
     if (k <= 0) { ctx.save(); ctx.strokeStyle = 'rgba(200,210,230,0.18)'; ctx.lineWidth = lw * K; ctx.lineCap = ctx.lineJoin = 'round'; path(ctx); ctx.stroke(); ctx.restore(); return; }
