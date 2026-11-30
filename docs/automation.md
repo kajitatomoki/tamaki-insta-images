@@ -77,3 +77,19 @@
 - MG Styles 15（https://github.com/Vincentwei1021/mg-styles-15）：15種のモーショングラフィックスのプロンプトとコード（MIT）
 - ClaudeAnimationBase（https://github.com/JohnHeibel/ClaudeAnimationBase）：p5.js + p5.brush の手描き水彩アニメ（MIT）。
   見本のキャラは Clawd（Anthropicのキャラクター）なので、環の投稿では必ずオリジナルのキャラに差し替える。GPUが無いと書き出しが遅いので水彩の塗りは控えめに
+
+## 毎日の投稿の組み合わせ（オーナーの方針、2026-12-01）
+リールもカルーセルも、映像と音声の組み合わせを毎回ランダムに変える。直近7日で同じ組み合わせが続かないようにする。
+- 映像の軸（どれかを選び、ときどき組み合わせる）
+  - 写真あり：商品写真（tools/reel.py のゆっくりズーム）、オーナー写真やPixabayの季節写真を背景に
+  - 文字アニメ：IT Reelsmaker（tools/promo.py）
+  - 手描き系アニメ：animation-studio（anim/ の各プロジェクトを複製して作る。スタイル：水彩・ネオン・ジオラマ（flat）・80年代アニメ風・chalk・pixel など。
+    スタイルの指示は Lemo-Opuscar / MG Styles 15 の STYLE を参考にする）
+  - 組み合わせ例：アニメの途中で本物の商品写真のクローズアップに切り替える（anim/couple.js の closeUp）、ネオン看板の背景にオーナーの夜景写真
+  - 人物は顔のないシルエット（anim/couple.js）。アニメ顔のキャラは使わない（オーナーが不自然と判断）
+- 音声の軸
+  - ナレーションあり／なし（あり：docs/brand.md の気に入った声。最後は「詳しくは、プロフィールを参照。」＋ ping.js のバッジ）
+  - 音楽：tools/music.py の6曲、または animation-studio の合成曲（ジャンルパック lofi / edm / orchestral など）
+  - 効果音：あり（ピコーンは控えめ：gain 0.14 程度）／なし
+- 同じ映像の声違い（A/Fなど）を出すときは5日以上あける
+- リールの書き出しは4本ずつ（CPU4コア）。止まったら out/.render.lock と .segments-* が残っていないか確認する
