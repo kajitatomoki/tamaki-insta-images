@@ -1,0 +1,19 @@
+const path = require('path');
+const { SR, Bus, reverb } = require('./engine/audio/dsp');
+const I = require('./engine/audio/instruments');
+const MIX = require('./engine/audio/mix');
+const sc = require('./score');
+const { DURATION, BEAT, clock, ev } = sc;
+const N = Math.ceil(DURATION * SR); const bus = () => new Bus(N);
+const keys = bus(), pizz = bus(), bass = bus(), fx = bus(), voice = bus(), verb = bus();
+for (const n of sc.mel) { const x = I.marimba(n.midi); keys.addMono(x, n.t, 0.4); verb.addMono(x, n.t, 0.15); }
+for (const c of sc.chords) { for (let b = 0; b < 4; b++) { const t = c.t0 + b * BEAT; if (t >= c.t1) continue; c.notes.forEach((nn, k) => pizz.addMono(I.pizz(nn), t + (b % 2) * BEAT * 0.5, 0.18, (k - 1) * 0.4)); }
+  bass.addMono(I.pizz(c.bass + 12), c.t0, 0.5); }
+for (const t of [ev.lamp, ev.tree]) { fx.addMono(I.bell(2093, 0.3), t, 0.35); verb.addMono(I.bell(2093, 0.3), t, 0.25); }
+fx.addMono(I.thud(200, 0.04), ev.open, 0.4); fx.addMono(I.bell(2637, 0.6), ev.open, 0.5); fx.addMono(I.bell(3136, 0.6), ev.open + 0.08, 0.35); verb.addMono(I.bell(2637, 0.6), ev.open, 0.3);
+for (const v of sc.vo) MIX.loadAudio(path.join(__dirname, 'out/vo', `l${v.i}.wav`), { at: v.at, length: DURATION }).mixInto(voice, 1);
+MIX.duck([keys, pizz, bass], voice, { depth: 0.45, attack: 0.06, release: 0.3 });
+const mix = MIX.mixdown({ keys, pizz, bass, fx, voice, verb: reverb(verb, { room: 0.78 }) }, { keys: 1, pizz: 1, bass: 0.8, fx: 0.9, voice: 1.7, verb: 1 });
+MIX.highpass(mix, 30); MIX.fadeOut(mix, DURATION - 1.2, DURATION);
+const M = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : null });
+MIX.writeWav(path.join(__dirname, 'out', 'music.wav'), mix); console.log('wrote out/music.wav', M.lufs);
