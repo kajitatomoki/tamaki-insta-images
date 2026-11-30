@@ -1,0 +1,44 @@
+{
+ "clips": [
+  {
+   "img": "stock:8453337",
+   "eyebrow": "FOR STUDENTS",
+   "title": "彼女のタイプ別、指輪の選び方",
+   "sub": "お小遣いでも、センスよく。",
+   "dur": 3.0
+  },
+  {
+   "img": "koigokoro_pink",
+   "eyebrow": "かわいい系の彼女に",
+   "title": "恋心（桃）",
+   "sub": "やさしいハートで、ときめきを",
+   "dur": 2.6
+  },
+  {
+   "img": "hakurin_satin",
+   "eyebrow": "大人っぽい彼女に",
+   "title": "白凛",
+   "sub": "凛としたひと粒で、特別な日を",
+   "dur": 2.6
+  },
+  {
+   "img": "koigokoro_blue",
+   "eyebrow": "クールな彼女に",
+   "title": "恋心（青）",
+   "sub": "深い夜の色のような、青いハート",
+   "dur": 2.6
+  },
+  {
+   "img": "hidamari",
+   "eyebrow": "華やかな彼女に",
+   "title": "陽だまり",
+   "sub": "大粒の輝きで、ぱっと明るく",
+   "dur": 2.6
+  }
+ ],
+ "cta": {
+  "head": "全部 2,000円で選べます",
+  "eyebrow": "CHRISTMAS GIFT"
+ },
+ "music": "jingle_bells"
+}
