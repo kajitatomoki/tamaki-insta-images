@@ -4,7 +4,8 @@ Runs once a day shortly before 20:00 JST. Finds posts/<today JST>/post.json and,
 only if it is marked "approved": true and not yet published, waits until the
 scheduled time and publishes it with tools/publish.py.
 
-Usage: python3 tools/daily.py [--date YYYY-MM-DD] [--kind reel] [--dry-run] [--no-wait]
+Usage: python3 tools/daily.py [--date YYYY-MM-DD] [--kind reel] [--hour auto|H] [--dry-run] [--no-wait]
+(posting-time experiment: carousel 12:00-15:00, reel 19:00-22:00 in random 20-minute slots, see tools/schedule.py)
 (carousel: posts/<date>/post.json at 19:50; reel: posts/<date>/reel/post.json at 20:10)
 """
 import datetime as dt, json, pathlib, subprocess, sys, time
@@ -28,6 +29,10 @@ def main():
     if not post.get("approved"):
         print(f"NOT_APPROVED: {today} is prepared but not approved, skipping"); return
     when = dt.datetime.fromisoformat(post["scheduled"])
+    if "--hour" in args:  # hourly triggers fire at :52 and each owns the slots of the next hour
+        own = int(args[args.index("--hour") + 1]) if args[args.index("--hour") + 1] != "auto" else (dt.datetime.now(JST) + dt.timedelta(minutes=15)).hour
+        if when.hour != own:
+            print(f"NOT_THIS_HOUR: {today} is scheduled at {when:%H:%M}, this run owns {own}:00-{own}:59"); return
     wait = (when - dt.datetime.now(JST)).total_seconds()
     if wait > 0 and "--no-wait" not in args and "--dry-run" not in args:
         if wait > 3600:

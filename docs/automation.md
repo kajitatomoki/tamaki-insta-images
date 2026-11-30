@@ -16,9 +16,10 @@
 2. ArtifactData `list`（collection `posts`, limit 100, out_dir をスクラッチパッドに）で全件取得
 3. 各ドキュメントについて、対応する post.json（`_reel` は reel/post.json）の `approved` を上の決まりで更新（published は触らない）。変更があればコミットして push
 
-## 手順P：毎日19:50のカルーセル投稿（予約タスク 19:42 JST）
+## 手順P：カルーセル投稿（予約タスク：毎日 11:52, 12:52, 13:52, 14:52 JST）
 1. 手順S
-2. `python3 -I tools/daily.py`（timeout 600000）。19:50まで待って、承認済みなら公開
+2. `python3 -I tools/daily.py --hour auto`（run_in_background、timeout 5400000）。自分の担当の1時間に予定がある日だけ、その時刻まで待って、承認済みなら公開。
+   `NOT_THIS_HOUR` のときは何もせず、ユーザーへの報告もしない（静かに終える）
 3. 投稿の直後に、publish.py が自動でストーリーズにも投稿する（カルーセルは story.jpg、リールは動画そのもの）。
    `STORY_ERROR` が出ても投稿自体は成功しているので、報告に書き添えるだけでよい。
    `published:` が出たら、post.json の published_id / permalink をコミット・push し、
@@ -26,8 +27,8 @@
 4. NOT_APPROVED / NO_POST なら公開せず、その旨と、承認待ちが何件あるかを短く報告し、承認ページのURLを添える
 5. エラーなら公開されていないことを確認して報告。再実行しない
 
-## 手順R：毎日20:10のリール投稿（予約タスク 20:02 JST）
-手順Pと同じ。ただし 2 は `python3 -I tools/daily.py --kind reel`、3 のDBドキュメントは `<日付>_reel`、post.json は reel/post.json。
+## 手順R：リール投稿（予約タスク：毎日 18:52, 19:52, 20:52, 21:52 JST）
+手順Pと同じ。ただし 2 は `python3 -I tools/daily.py --kind reel --hour auto`、3 のDBドキュメントは `<日付>_reel`、post.json は reel/post.json。
 
 ## 手順G：毎朝の作成（予約タスク 09:21 JST）
 1. 手順S
@@ -38,7 +39,7 @@
    - `docs/brand.md`（口調・素材・色名・禁止事項）と `assets/catalog.json`（使える画像）に必ず従う
    - `posts/<日付>/spec.json` を書き、`python3 -I tools/render.py posts/<日付>` で画像を作る（スライドの型は tools/render.py の先頭に説明あり）
    - `python3 -I tools/story.py posts/<日付>` でストーリーズ用の画像（story.jpg）も作る
-   - `post.json` を書く：title, scheduled（`<日付>T20:00:00+09:00`）, approved: false, version, images（render の出力名）, caption
+   - `post.json` を書く：title, scheduled（`<日付>T<python3 -I tools/schedule.py <日付> carousel>:00+09:00`）, approved: false, version, images（render の出力名）, caption
    - キャプション：冒頭「指輪専門本舗『環』TAMAKIでございます。\n〜手の届く贅沢を〜」、12/24まではクリスマスまでの日数、
      最後に価格・小箱・購入導線・素材の一文、ハッシュタグは5個まで（Instagramの上限。超えると投稿できない。#環TAMAKI を必ず入れ、12/25まではクリスマス系を1〜2個）
    - 季節のフリー素材（Pixabay）を1投稿に1〜2枚使う：`python3 -I tools/pixabay.py search "クリスマス イルミネーション" --n 8` で候補を出し、
@@ -60,7 +61,7 @@
      reelsmaker（IT Reelsmaker の scenes-only：文字が主役。edit/promo-<名前>/ に visual_plan を作り tools/promo.py <edit> <music> posts/<日付>/reel）を週2本、
      animation（animation-studio：手描き風アニメ。プラグインが使えるときだけ）を週1本まで
    - `python3 -I tools/reel.py posts/<日付>/reel/reel.json` で reel.mp4 / reel_cover.jpg / プレビューを作る
-   - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T20:10:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）,
+   - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T<python3 -I tools/schedule.py <日付> reel>:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）,
      tiktok_caption（TikTok用。1〜2行の短いフック＋絵文字1〜2個＋ハッシュタグ5個。「でございます」は使わず、学生にも届く話し言葉。#環TAMAKI を入れる）
    - 動画から数コマ切り出して（ffmpeg -ss）文字の重なりや文字化けがないか見る
 4. コミットして push。新しい投稿ごとに `python3 -I tools/publish.py posts/<日付> --dry-run` で Instagram 側の確認を通す
@@ -95,3 +96,8 @@
   - 効果音：あり（ピコーンは控えめ：gain 0.14 程度）／なし
 - 同じ映像の声違い（A/Fなど）を出すときは5日以上あける
 - リールの書き出しは4本ずつ（CPU4コア）。止まったら out/.render.lock と .segments-* が残っていないか確認する
+
+## 投稿時間の検証（1年間、2026-12-01〜）
+- カルーセルは 12:00〜15:00、リールは 19:00〜22:00 の20分刻み（各10枠）。10日ごとに各枠を1回ずつ使う並べ替え（tools/schedule.py）なので、1年で各枠が約36回ずつになる
+- 手順Gの最後に `python3 -I tools/insights.py` を実行し、投稿から2日・7日後のインサイトを data/insights.csv に記録する（コミットする）
+- 月に一度、枠ごとの平均（リーチ、保存、いいね、コメント、シェア、リールは再生数）を集計してユーザーに報告する
