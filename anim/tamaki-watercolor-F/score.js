@@ -13,7 +13,7 @@
   const STYLE = 'watercolor';
   const clock = makeClock({ bpm: 96, offset: 0.5 }); // 1 beat = 0.625 s, 1 bar = 2.5 s
   const { T, BEAT } = clock;
-  const DURATION = Math.max(T(10, 2), T(8, 1) + 4.97 + 1.4); // ≈ 26.75 s
+  let DURATION = Math.max(T(10, 2), T(8, 1) + 4.97 + 1.4); // ≈ 26.75 s
 
   const ev = {
     worry: T(0, 1),          // he wonders what to give
@@ -35,8 +35,10 @@
     { i: 1, at: ev.idea, dur: 3.46, text: 'お小遣いでも、センスいいものを贈りたい。' },
     { i: 2, at: ev.yes, dur: 0.63, text: 'これだ。' },
     { i: 3, at: ev.merry, dur: 1.19, text: 'メリークリスマス。' },
-    { i: 4, at: T(8, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' },
+    { i: 4, at: T(8, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' }, { i: 5, at: T(8, 1) + 4.97 + 0.25, dur: 2.65, text: 'プロフィールを参照。' },
   ];
+  ev.ping = vo[vo.length - 1].at;
+  DURATION = Math.max(DURATION, ...vo.map((v) => v.at + v.dur + 1.4));
 
   const { chords, chordAt } = makeChords(clock, {
     F: { notes: ['A3', 'C4', 'F4'], bass: 'F2' }, Am: { notes: ['A3', 'C4', 'E4'], bass: 'A2' },

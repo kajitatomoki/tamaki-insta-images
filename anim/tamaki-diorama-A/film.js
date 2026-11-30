@@ -102,6 +102,7 @@
         captions(ctx, t);
       }
       if (t >= ev.card) card(ctx, t);
+      globalThis.ProfilePing(ctx, t, { t0: ev.ping, W, H, K });
     },
     post: { paper: 0.5, vignette: 0.1, grain: 0.07 },
   });

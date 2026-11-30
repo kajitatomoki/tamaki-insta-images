@@ -129,6 +129,7 @@
         if (t >= ev.give) captions(ctx, t);
       }
       if (t >= ev.card) card(ctx, t);
+      globalThis.ProfilePing(ctx, t, { t0: ev.ping, W, H, K });
     },
     post: (t) => (t >= ev.card ? { paper: 0.2, vignette: 0.2, grain: 0.03 } : { paper: 0.7, vignette: 0.2, grain: 0.04 }),
   });

@@ -35,8 +35,9 @@
     { i: 1, at: ev.idea, dur: 3.46, text: 'お小遣いでも、センスいいものを贈りたい。' },
     { i: 2, at: ev.yes, dur: 0.63, text: 'これだ。' },
     { i: 3, at: ev.merry, dur: 1.19, text: 'メリークリスマス。' },
-    { i: 4, at: T(8, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' },
+    { i: 4, at: T(8, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' }, { i: 5, at: T(8, 1) + 4.97 + 0.25, dur: 2.65, text: 'プロフィールを参照。' },
   ];
+  ev.ping = vo[vo.length - 1].at;
   DURATION = Math.max(DURATION, ...vo.map((v) => v.at + v.dur + 1.4));
 
   const { chords, chordAt } = makeChords(clock, {

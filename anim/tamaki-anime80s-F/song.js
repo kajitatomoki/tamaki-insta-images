@@ -21,6 +21,7 @@ fx.addMono(I.noiseSweep(0.6, 400, 5000, { q: 1, pink: true }), ev.card - 0.6, 0.
 for (const v of sc.vo) { const b = MIX.loadAudio(path.join(__dirname, 'out/vo', `l${v.i}.wav`), { at: v.at, gain: 1.0, length: DURATION }); b.mixInto(voice, 1); }
 
 const music = [pad, keys, ep, bass];
+fx.addMono(I.bell(1318.5, 0.3), sc.ev.ping, 0.55); fx.addMono(I.bell(1975.5, 0.55), sc.ev.ping + 0.11, 0.55); // ピコーン
 MIX.duck(music, voice, { depth: 0.45, attack: 0.08, release: 0.35 });
 const stems = { pad, keys, ep, bass, fx, voice, verb: reverb(verb, { room: 0.86, damp: 0.35 }), dly: pingpong(dly, BEAT * 0.75, 0.35, 3500) };
 const GAIN = { pad: 2.4, keys: 0.9, ep: 1.0, bass: 0.8, fx: 0.9, voice: 1.6, verb: 1, dly: 1 };

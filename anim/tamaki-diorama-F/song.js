@@ -13,6 +13,7 @@ clock.eachStep(1, 7, 8, (t, b, st) => { if (t >= ev.card) return; if (st % 4 ===
 for (const t of [ev.lamp, ev.tree]) { fx.addMono(I.bell(2093, 0.3), t, 0.35); verb.addMono(I.bell(2093, 0.3), t, 0.25); }
 fx.addMono(I.thud(200, 0.04), ev.open, 0.4); fx.addMono(I.bell(2637, 0.6), ev.open, 0.5); fx.addMono(I.bell(3136, 0.6), ev.open + 0.08, 0.35); verb.addMono(I.bell(2637, 0.6), ev.open, 0.3);
 for (const v of sc.vo) MIX.loadAudio(path.join(__dirname, 'out/vo', `l${v.i}.wav`), { at: v.at, length: DURATION }).mixInto(voice, 1);
+fx.addMono(I.bell(1318.5, 0.3), sc.ev.ping, 0.55); fx.addMono(I.bell(1975.5, 0.55), sc.ev.ping + 0.11, 0.55); // ピコーン
 MIX.duck([keys, pizz, bass, drums], voice, { depth: 0.45, attack: 0.06, release: 0.3 });
 const mix = MIX.mixdown({ drums, keys, pizz, bass, fx, voice, verb: reverb(verb, { room: 0.78 }) }, { drums: 0.6, keys: 1, pizz: 1, bass: 0.8, fx: 0.9, voice: 1.7, verb: 1 });
 MIX.highpass(mix, 30); MIX.fadeOut(mix, DURATION - 1.2, DURATION);

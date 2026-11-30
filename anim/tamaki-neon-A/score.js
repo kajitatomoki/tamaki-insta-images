@@ -11,7 +11,8 @@
   const ev = { street: T(0, 2), heart: T(2), word: T(3), ring: T(4, 2), price: T(6), card: T(7), end: DURATION };
   const S = { street: [0, ev.heart], signs: [ev.heart, ev.card], card: [ev.card, DURATION] };
   const strikes = [ev.heart, ev.word, ev.ring, ev.price];
-  const vo = [{ i: 1, at: T(3, 1), dur: 3.0, text: 'お小遣いでも、センスいいものを贈りたい。' }, { i: 4, at: T(7, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' }];
+  const vo = [{ i: 1, at: T(3, 1), dur: 3.0, text: 'お小遣いでも、センスいいものを贈りたい。' }, { i: 4, at: T(7, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' }, { i: 5, at: T(7, 1) + 4.97 + 0.25, dur: 2.65, text: 'プロフィールを参照。' }];
+  ev.ping = vo[vo.length - 1].at;
   DURATION = Math.max(DURATION, ...vo.map((v) => v.at + v.dur + 1.4));
   const { chords, chordAt } = makeChords(clock, { Am: { notes: ['A3', 'C4', 'E4'], bass: 'A1' }, F: { notes: ['A3', 'C4', 'F4'], bass: 'F1' }, C: { notes: ['G3', 'C4', 'E4'], bass: 'C2' }, G: { notes: ['G3', 'B3', 'D4'], bass: 'G1' } },
     [[0, 0, 4, 'Am'], [1, 0, 4, 'F'], [2, 0, 4, 'C'], [3, 0, 4, 'G'], [4, 0, 4, 'Am'], [5, 0, 4, 'F'], [6, 0, 4, 'C'], [7, 0, 4, 'G'], [8, 0, 4, 'Am']]);
