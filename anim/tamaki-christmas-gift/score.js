@@ -29,13 +29,13 @@
   };
   const S = { worry: [0, ev.idea], phone: [ev.idea, ev.yes], give: [ev.yes, ev.card], card: [ev.card, DURATION] };
 
-  // voice lines (Open JTalk, rendered by tools in out/vo/l<i>.wav; durations measured there)
+  // voice lines (VOICEVOX: 白上虎太郎 for him, 春日部つむぎ for the narrator; rendered by tools in out/vo/l<i>.wav; durations measured there)
   const vo = [
-    { i: 0, at: ev.worry, dur: 3.75, text: '彼女へのクリスマスプレゼント、どうしよう。' },
-    { i: 1, at: ev.idea, dur: 3.62, text: 'お小遣いでも、センスいいものを贈りたい。' },
-    { i: 2, at: ev.yes, dur: 1.0, text: 'これだ。' },
-    { i: 3, at: ev.merry, dur: 1.73, text: 'メリークリスマス。' },
-    { i: 4, at: T(8, 1), dur: 5.12, text: '指輪専門本舗『環』。全商品、2,000円。' },
+    { i: 0, at: ev.worry, dur: 3.17, text: '彼女へのクリスマスプレゼント、どうしよう。' },
+    { i: 1, at: ev.idea, dur: 3.01, text: 'お小遣いでも、センスいいものを贈りたい。' },
+    { i: 2, at: ev.yes, dur: 0.65, text: 'これだ！' },
+    { i: 3, at: ev.merry, dur: 1.22, text: 'メリークリスマス。' },
+    { i: 4, at: T(8, 1), dur: 4.89, text: '指輪専門本舗『環』。全商品、2,000円。' },
   ];
 
   const { chords, chordAt } = makeChords(clock, {
