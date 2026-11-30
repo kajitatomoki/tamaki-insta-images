@@ -31,10 +31,10 @@
 
   // voice lines (VOICEVOX: 白上虎太郎 for him, 春日部つむぎ for the narrator; rendered by tools in out/vo/l<i>.wav; durations measured there)
   const vo = [
-    { i: 0, at: ev.worry, dur: 3.15, text: '彼女へのクリスマスプレゼント、どうしよう。' },
-    { i: 1, at: ev.idea, dur: 3.0, text: 'お小遣いでも、センスいいものを贈りたい。' },
-    { i: 2, at: ev.yes, dur: 0.7, text: 'これだ。' },
-    { i: 3, at: ev.merry, dur: 1.28, text: 'メリークリスマス。' },
+    { i: 0, at: ev.worry, dur: 3.64, text: '彼女へのクリスマスプレゼント、どうしよう。' },
+    { i: 1, at: ev.idea, dur: 3.46, text: 'お小遣いでも、センスいいものを贈りたい。' },
+    { i: 2, at: ev.yes, dur: 0.63, text: 'これだ。' },
+    { i: 3, at: ev.merry, dur: 1.19, text: 'メリークリスマス。' },
     { i: 4, at: T(8, 1), dur: 4.97, text: '指輪専門本舗『環』。全商品、2,000円。' },
   ];
 
