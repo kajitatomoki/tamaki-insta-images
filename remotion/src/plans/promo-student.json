@@ -108,9 +108,8 @@
    "dur": 3.5,
    "value": {
     "from": 0,
-    "to": 2,
-    "suffix": ",000円",
-    "decimals": 0
+    "to": 2000,
+    "suffix": "円"
    },
    "source": {
     "kind": "brand",

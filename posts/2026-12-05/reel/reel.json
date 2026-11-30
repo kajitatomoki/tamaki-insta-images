@@ -29,15 +29,15 @@
    "dur": 2.6
   },
   {
-   "img": "stock:7733877",
-   "eyebrow": "WINTER NIGHT",
-   "title": "澄んだ冬の夜空のように。",
-   "sub": "",
-   "dur": 2.6
+   "img": "own:rainbow_bridge_blue",
+   "eyebrow": "DEEP NIGHT BLUE",
+   "title": "深い夜の色を、指先に。",
+   "sub": "透き通る青の指輪「水面」",
+   "dur": 3.0
   }
  ],
  "cta": {
   "head": "聖なる夜の贈り物に"
  },
- "music": "silent_night"
+ "music": "lofi_chill"
 }

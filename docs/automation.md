@@ -53,7 +53,12 @@
    - 作った画像を一度見て（一覧画像を作って Read）、文字の重なりや読みにくさがないか確認する
 3b. リールも同じ範囲で作る（`posts/<日付>/reel/` が無い日、またはDBの `<日付>_reel` が discarded の日）
    - `reel.json` を書き（clips：季節の写真 `stock:<id>` と商品写真を交互に、各2.5〜3秒、合計10〜15秒。cta 付き）、
-     `music` は 12/25 までは silent_night と jingle_bells を交互、12/26 以降は winter_emo
+     `music` は6曲（silent_night, jingle_bells, winter_emo, piano_emo, lofi_chill, pop_bright）を直近7日で重ならないように回す。
+     12/25まではクリスマス曲（silent_night, jingle_bells）を週2回まで入れる
+   - 動画スタイルも回す（post.json の style）：
+     photo（tools/reel.py：写真をゆっくりズーム）を週3〜4本、
+     reelsmaker（IT Reelsmaker の scenes-only：文字が主役。edit/promo-<名前>/ に visual_plan を作り tools/promo.py <edit> <music> posts/<日付>/reel）を週2本、
+     animation（animation-studio：手描き風アニメ。プラグインが使えるときだけ）を週1本まで
    - `python3 -I tools/reel.py posts/<日付>/reel/reel.json` で reel.mp4 / reel_cover.jpg / プレビューを作る
    - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T20:10:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）,
      tiktok_caption（TikTok用。1〜2行の短いフック＋絵文字1〜2個＋ハッシュタグ5個。「でございます」は使わず、学生にも届く話し言葉。#環TAMAKI を入れる）
