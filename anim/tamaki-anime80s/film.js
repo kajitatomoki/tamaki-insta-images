@@ -87,24 +87,14 @@
     ctx.fillStyle = GOLD; ctx.fillRect(s * 0.44, -s * 0.22, s * 0.12, s * 0.22); ctx.restore();
   }
 
-  function people(ctx, t) {
-    const bx = t < ev.girlIn ? W * 0.5 : lerp(W * 0.5, W * 0.3, ease.inOutQuad(clamp((t - ev.girlIn) / 1.2)));
-    const o = { x: bx, y: GROUND, s: 1.5 * K, pose: 'stand', style: BOY, eyes: 'normal', mouth: 'flat' };
-    if (t < ev.idea) { o.gesture = 'think'; o.brows = 'worried'; o.mouth = 'wavy'; o.look = -0.3; o.lookY = -0.6; }
-    else if (t < ev.yes) { o.gesture = 'phone'; o.lookY = 0.3; o.brows = t > ev.found ? 'up' : 'neutral'; o.eyes = t > ev.found ? 'wide' : 'normal'; }
-    else if (t < ev.give) { o.gesture = 'thumbsUp'; o.mouth = 'grin'; o.eyes = 'happy'; }
-    else { o.handR = [150, -260]; o.mouth = 'smile'; o.blush = 0.6; o.look = 1; }
-    Ch.person(ctx, o);
-    if (t >= ev.give) giftBox(ctx, bx + 225 * K, GROUND - 375 * K, t);
+  function people(ctx, t) { // two faceless silhouettes; the gift moment is told by the close-up of the real ring
+    const Cp = globalThis.Couple, h = 640 * K;
+    Cp.lamp(ctx, W * 0.66, GROUND, 720 * K, t, 'rgba(255,190,120,A)');
+    const bx = t < ev.girlIn ? W * 0.5 : lerp(W * 0.5, W * 0.4, ease.inOutQuad(clamp((t - ev.girlIn) / 1.2)));
+    Cp.person(ctx, { x: bx, y: GROUND, h, fill: '#120A22', rim: 'rgba(255,110,190,0.8)', scarf: '#D4B67A', phone: t >= ev.idea && t < ev.yes ? clamp((t - ev.idea) / 0.3) : 0, facing: 1 });
     if (t >= ev.girlIn) {
-      const gx = lerp(W + 200 * K, W * 0.74, ease.outCubic(clamp((t - ev.girlIn) / 1.6)));
-      const walking = t < ev.girlIn + 1.6;
-      const g = { x: gx, y: GROUND, s: 1.42 * K, style: GIRL, look: -1, eyes: 'normal', mouth: 'smile' };
-      if (walking) Object.assign(g, Ch.walk(t, { x0: W + 200 * K, speed: -260 * K, t0: ev.girlIn, s: 1.42 * K }), { x: gx });
-      else g.pose = 'stand';
-      if (t >= ev.open) { const k = t - ev.open; g.eyes = k < 0.8 ? 'wide' : 'happy'; g.mouth = k < 0.8 ? 'o' : 'grin'; g.blush = 0.9; if (k > 1.0) { const c = 0.5 + 0.5 * Math.cos((k - 1.0) * 2 * Math.PI * 1.6); const gap = 8 + 34 * c; g.handL = [-gap, -232]; g.handR = [gap, -232]; } }
-      Ch.person(ctx, g);
-      if (t >= ev.open + 1.0) for (let i = 0; i < 3; i++) { const k = (t - ev.open - 1.0 - i * 0.4); if (k < 0) continue; const yy = GROUND - 840 * K - (k % 2.2) * 120 * K; G.heart(ctx, gx + (i - 1) * 70 * K, yy, 0.9 * K); }
+      const k = clamp((t - ev.girlIn) / 1.6), gx = lerp(W + 160 * K, W * 0.62, ease.outCubic(k));
+      Cp.person(ctx, { x: gx, y: GROUND, h: h * 0.93, fill: '#120A22', rim: 'rgba(255,110,190,0.8)', her: true, scarf: '#FF4F8B', walk: k < 1 ? (t - ev.girlIn) * 2.2 : 0, facing: -1 });
     }
   }
 
@@ -156,8 +146,8 @@
     draw(ctx, t) {
       if (t < ev.card + 0.5) {
         night(ctx, t); snow(ctx, t); const t12 = Math.floor(t * 12) / 12; people(ctx, t12); bubble(ctx, t); title(ctx, t); captions(ctx, t);
-        const f = t >= ev.open ? 0.5 * Math.exp(-(t - ev.open) * 10) : 0;
-        if (f > 0.01) { ctx.fillStyle = `rgba(255,248,230,${f})`; ctx.fillRect(0, 0, W, H); }
+        globalThis.Couple.closeUp(ctx, t, { t0: ev.give, tOpen: ev.open, img: ringImg, bokeh: ['rgba(255,80,170,A)','rgba(120,220,255,A)','rgba(255,200,110,A)'], bg: '#0E0820', frame: 'rgba(255,120,200,0.9)', W, H, K });
+        if (t >= ev.give) captions(ctx, t);
       }
       if (t >= ev.card) card(ctx, t);
       crt(ctx, t);
