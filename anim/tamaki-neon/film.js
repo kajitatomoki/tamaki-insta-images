@@ -65,7 +65,7 @@
   }
 
   Studio.film({
-    async init() { await Studio.loadFont('Shippori Mincho', 'assets/ShipporiMincho-SemiBold.ttf', 600); logoImg = await Studio.loadImage('assets/logo.jpg'); },
+    async init() { await Studio.loadFont('Shippori Mincho', 'assets/ShipporiMincho-SemiBold.ttf', 600); logoImg = await Studio.loadImage('assets/logo_circle.png'); },
     draw(ctx, t) {
       if (t < ev.card + 0.5) {
         street(ctx, t); signs(ctx, t, false);

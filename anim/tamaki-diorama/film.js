@@ -58,9 +58,9 @@
     ctx.strokeStyle = INK; ctx.lineWidth = 8 * K; ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(c[0], c[1] - 110 * K); ctx.stroke();
     G.ellipse(ctx, c[0], c[1] - 115 * K, 150 * K, 64 * K, { fill: MINT, lw: 3.5, stroke: INK, seed: 14 });
     // gift box
-    if (t < ev.box) return; const p = ease.outBack(clamp((t - ev.box) / 0.4), 2); const s = 85 * K * p, bx = c[0], by = c[1] - 130 * K;
+    if (t < ev.box) return; const p = ease.outBack(clamp((t - ev.box) / 0.25), 2.5); const s = 85 * K * p, bx = c[0], by = c[1] - 130 * K;
     G.rrect(ctx, bx - s, by - s * 1.2, s * 2, s * 1.2, 6, { fill: RED, lw: 3, stroke: INK, seed: 15 });
-    const open = clamp((t - ev.open) / 0.2);
+    const open = t >= ev.open ? 1 : 0;
     if (open > 0) {
       ctx.strokeStyle = '#EDEFF5'; ctx.lineWidth = 11 * K; ctx.beginPath(); ctx.arc(bx, by - s * 1.2, 32 * K, Math.PI, 0); ctx.stroke();
       G.star(ctx, bx, by - s * 1.2 - 34 * K, 24 * K, { fill: '#E04B5A', seed: 16 });
@@ -71,7 +71,7 @@
   }
 
   function frame(ctx, t, draw) { // the organic round frame grows open from the centre
-    const r = lerp(0, H * 0.75, ease.outCubic(clamp((t - ev.frameOpen) / 1.4)));
+    const r = lerp(0, H * 0.75, ease.outCubic(clamp((t - ev.frameOpen) / 0.6)));
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.beginPath(); for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2, rr = r * (1 + 0.03 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 9)); const x = cx + Math.cos(a) * rr * 0.72, y = cy + Math.sin(a) * rr * 0.62; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.closePath(); ctx.clip(); ctx.fillStyle = '#FFE9D6'; ctx.fillRect(0, 0, W, H); draw(); ctx.restore();
@@ -93,11 +93,12 @@
   }
 
   Studio.film({
-    async init() { await Studio.loadFont('Shippori Mincho', 'assets/ShipporiMincho-SemiBold.ttf', 600); logoImg = await Studio.loadImage('assets/logo.jpg'); },
+    async init() { await Studio.loadFont('Shippori Mincho', 'assets/ShipporiMincho-SemiBold.ttf', 600); logoImg = await Studio.loadImage('assets/logo_circle.png'); },
     draw(ctx, t) {
       if (t < ev.card + 0.5) {
-        const z = 1 + 0.05 * (t / ev.card); // slow camera push-in
+        const z = 1 + 0.12 * (t / ev.card); // slow camera push-in
         frame(ctx, t, () => { ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); room(ctx, t); lamp(ctx, t); tree(ctx, t); table(ctx, t); ctx.restore(); });
+        for (const h of [ev.tree, ev.open]) { const f = t >= h ? 0.45 * Math.exp(-(t - h) * 14) : 0; if (f > 0.01) { ctx.fillStyle = `rgba(255,255,255,${f})`; ctx.fillRect(0, 0, W, H); } }
         captions(ctx, t);
       }
       if (t >= ev.card) card(ctx, t);

@@ -98,7 +98,7 @@
       const g = { x: gx, y: GROUND, s: 1.42 * K, style: GIRL, look: -1, eyes: 'normal', mouth: 'smile' };
       if (walking) Object.assign(g, Ch.walk(t, { x0: W + 200 * K, speed: -260 * K, t0: ev.girlIn, s: 1.42 * K }), { x: gx });
       else g.pose = 'stand';
-      if (t >= ev.open) { const k = t - ev.open; g.eyes = k < 0.8 ? 'wide' : 'happy'; g.mouth = k < 0.8 ? 'o' : 'grin'; g.blush = 0.9; if (k > 1.0) g.gesture = 'clap'; }
+      if (t >= ev.open) { const k = t - ev.open; g.eyes = k < 0.8 ? 'wide' : 'happy'; g.mouth = k < 0.8 ? 'o' : 'grin'; g.blush = 0.9; if (k > 1.0) { const c = 0.5 + 0.5 * Math.cos((k - 1.0) * 2 * Math.PI * 1.6); const gap = 8 + 34 * c; g.handL = [-gap, -232]; g.handR = [gap, -232]; } }
       Ch.person(ctx, g);
       if (t >= ev.open + 1.0) for (let i = 0; i < 3; i++) { const k = (t - ev.open - 1.0 - i * 0.4); if (k < 0) continue; const yy = GROUND - 840 * K - (k % 2.2) * 120 * K; G.heart(ctx, gx + (i - 1) * 70 * K, yy, 0.9 * K); }
     }
@@ -130,7 +130,7 @@
     async init() {
       await Studio.loadFont('Shippori Mincho', 'assets/ShipporiMincho-SemiBold.ttf', 600);
       ringImg = await Studio.loadImage('assets/ring.jpg');
-      logoImg = await Studio.loadImage('assets/logo.jpg');
+      logoImg = await Studio.loadImage('assets/logo_circle.png');
     },
     draw(ctx, t) {
       if (t < ev.card + 0.5) {
