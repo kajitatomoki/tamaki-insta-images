@@ -1,37 +1,37 @@
 {
  "clips": [
   {
-   "img": "stock:10359152",
-   "eyebrow": "MINAMO",
-   "title": "冬の澄んだ空の色。",
-   "sub": "透き通る青の指輪「水面」",
+   "img": "stock:8449616",
+   "eyebrow": "KOIGOKORO / RED",
+   "title": "聖夜に、まっすぐな想いを。",
+   "sub": "ハートの指輪「恋心」赤",
    "dur": 3.0
   },
   {
-   "img": "minamo_close",
-   "eyebrow": "MINAMO",
-   "title": "透き通る青",
-   "sub": "細身で、毎日に",
+   "img": "koigokoro_red_dark",
+   "eyebrow": "KOIGOKORO",
+   "title": "情熱の赤",
+   "sub": "光を受けて、深くきらめく",
    "dur": 2.6
   },
   {
-   "img": "minamo_side",
-   "eyebrow": "MINAMO",
-   "title": "重ねづけにも、一本でも",
-   "sub": "",
+   "img": "koigokoro_red_nails",
+   "eyebrow": "KOIGOKORO",
+   "title": "指先に、小さなハート",
+   "sub": "さりげなく、でも確かに",
    "dur": 2.6
   },
   {
-   "img": "minamo_hand",
-   "eyebrow": "MINAMO",
-   "title": "手元に、小さな青",
-   "sub": "冬のコーデのアクセントに",
+   "img": "koigokoro_red_held",
+   "eyebrow": "KOIGOKORO",
+   "title": "赤い小箱と合わせて",
+   "sub": "聖夜の贈り物に",
    "dur": 2.6
   },
   {
-   "img": "stock:7733877",
-   "eyebrow": "WINTER NIGHT",
-   "title": "澄んだ冬の夜空のように。",
+   "img": "stock:3023415",
+   "eyebrow": "MERRY CHRISTMAS",
+   "title": "赤い光に、想いをのせて。",
    "sub": "",
    "dur": 2.6
   }
