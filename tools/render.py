@@ -100,12 +100,12 @@ def bigcount(im, date, y, width=None):
     top, bot = MINM(44), MIN(76); num = MIN(190); t1, ta, tn, tb = "クリスマスまで", "あと", str(days), "日"
     wa, wn, wb = o.textlength(ta, font=bot), o.textlength(tn, font=num), o.textlength(tb, font=bot)
     pw = max(wa + wn + wb + 40, o.textlength(t1, font=top)) + 120; x0 = (width - pw) / 2
-    o.rounded_rectangle([x0, y, x0 + pw, y + 330], radius=36, fill=(14, 13, 11, 205), outline=GOLD + (255,), width=3)
+    o.rounded_rectangle([x0, y, x0 + pw, y + 330], radius=36, fill=(150, 30, 40, 235), outline=GOLD + (255,), width=4)
     im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"); d = ImageDraw.Draw(im)
     tw = d.textlength(t1, font=top); d.text(((width - tw) / 2, y + 26), t1, font=top, fill=CREAM)
     x = (width - (wa + wn + wb + 40)) / 2; base = y + 300
     d.text((x, base), ta, font=bot, fill=CREAM, anchor="ls"); x += wa + 20
-    d.text((x, base + 6), tn, font=num, fill=GOLD, anchor="ls"); x += wn + 20
+    d.text((x, base + 6), tn, font=num, fill=(240, 208, 140), anchor="ls"); x += wn + 20
     d.text((x, base), tb, font=bot, fill=CREAM, anchor="ls")
     return im
 
