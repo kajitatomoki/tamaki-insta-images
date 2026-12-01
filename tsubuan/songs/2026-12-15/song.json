@@ -1,0 +1,39 @@
+{
+  "release_date": "2026-12-15",
+  "artist": "つぶあん",
+  "artist_en": "Tsubuan",
+  "title": "雪待ちの街",
+  "title_en": "Yukimachi no Machi",
+  "status": "written",
+  "theme": {
+    "date": "2026-12-15",
+    "sekki": "大雪",
+    "sekki_reading": "たいせつ",
+    "imagery": "降り積もる雪、街の灯り、クリスマスを待つ",
+    "palette": [
+      "#14203f",
+      "#3c5a8f",
+      "#ffe7a3"
+    ],
+    "motif": "snow",
+    "events": [],
+    "instrumental": false,
+    "style": "J-pop ballad, piano and strings, emotional build to a big chorus, wintry, sleigh bells, Japanese female vocal"
+  },
+  "style": "J-pop ballad, piano and strings, emotional build to a big chorus, wintry, sleigh bells, Japanese female vocal",
+  "instrumental": false,
+  "lyrics": "[Intro]\n\n[Verse 1]\n白い息ひとつ　ほどけて消えた\n駅前のツリー　また灯りがともる\nポケットの中で　あたためた言葉\n今年こそはって　何度も言い聞かせた\n\n[Pre-Chorus]\n空が少しだけ　低くなった夜\n君の足音を　数えている\n\n[Chorus]\n雪待ちの街で　君を待っている\nまだ降らない空に　願いをひとつ\n最初のひとひらが　肩にとまったら\n言えなかったこと　ちゃんと伝えるよ\n\n[Verse 2]\nショーウィンドウ越しに　映るふたり\nあの冬よりも　少し大人になって\nすれ違うたびに　遠回りした\nその全部が今　ここへ続いてた\n\n[Pre-Chorus]\n街の音がすっと　静かになる\n君の名前を　そっと呼んだ\n\n[Chorus]\n雪待ちの街で　君を待っている\nまだ降らない空に　願いをひとつ\n最初のひとひらが　肩にとまったら\n言えなかったこと　ちゃんと伝えるよ\n\n[Bridge]\n寒いねって笑う　君の頬が\nどんな灯りより　きれいだった\n\n[Final Chorus]\n雪が降りだした　君が手をふった\n白く染まる街で　願いがかなう\n最初のひとひらを　ふたりで見上げて\n「好きだよ」って言うよ　この冬のはじまりに\n\n[Outro]\n",
+  "concept": "大雪のころ。イルミネーションの街で、まだ来ない人と初雪を待つ気持ち。",
+  "genre": {
+    "primary": "J-Pop",
+    "secondary": "Pop"
+  },
+  "language": "Japanese",
+  "audio": "",
+  "distrokid": {
+    "submitted": "",
+    "upc": "",
+    "isrc": ""
+  },
+  "links": {}
+}

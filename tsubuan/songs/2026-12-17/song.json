@@ -1,0 +1,39 @@
+{
+  "release_date": "2026-12-17",
+  "artist": "つぶあん",
+  "artist_en": "Tsubuan",
+  "title": "てのひらの雪",
+  "title_en": "Tenohira no Yuki",
+  "status": "written",
+  "theme": {
+    "date": "2026-12-17",
+    "sekki": "大雪",
+    "sekki_reading": "たいせつ",
+    "imagery": "降り積もる雪、街の灯り、クリスマスを待つ",
+    "palette": [
+      "#14203f",
+      "#3c5a8f",
+      "#ffe7a3"
+    ],
+    "motif": "snow",
+    "events": [],
+    "instrumental": false,
+    "style": "dreamy indie pop, shimmering guitars, airy reverb, wintry, sleigh bells, Japanese female vocal"
+  },
+  "style": "dreamy indie pop, shimmering guitars, airy reverb, wintry, sleigh bells, Japanese female vocal",
+  "instrumental": false,
+  "lyrics": "[Intro]\n\n[Verse 1]\nひらり落ちてきた　ちいさな結晶\nてのひらにのせたら　すぐ溶けていった\nきれいなものほど　はやく消えるって\n誰かが言ってた　でも信じない\n\n[Chorus]\nてのひらの雪　消えてもいいよ\nぬくもりだけが　ここに残るなら\nふわり　ふわり　降りつもる想い\n今日の幸せを　抱きしめていたい\n\n[Verse 2]\n街の灯りが　にじんで見える\nマフラーの中で　君の声がする\nくだらない話で　笑いあえる\nそんな夜が　ずっと続けばいい\n\n[Chorus]\nてのひらの雪　消えてもいいよ\nぬくもりだけが　ここに残るなら\nふわり　ふわり　降りつもる想い\n今日の幸せを　抱きしめていたい\n\n[Bridge]\n目を閉じれば　白い世界\n音もなく　夢が降ってくる\n\n[Final Chorus]\nてのひらの雪　また降ってきた\n何度でも　君と見上げたい\nふわり　ふわり　冬がやさしい\nこの瞬間を　忘れないように\n\n[Outro]\n",
+  "concept": "手のひらに落ちてすぐ溶ける雪に、短い冬の幸せを重ねる。ふわっとした夢見心地のポップ。",
+  "genre": {
+    "primary": "Pop",
+    "secondary": "Alternative"
+  },
+  "language": "Japanese",
+  "audio": "",
+  "distrokid": {
+    "submitted": "",
+    "upc": "",
+    "isrc": ""
+  },
+  "links": {}
+}

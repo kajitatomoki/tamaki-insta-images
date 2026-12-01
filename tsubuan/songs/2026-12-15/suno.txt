@@ -1,0 +1,61 @@
+【Suno に貼り付け】Create → Custom
+
+■ Title
+雪待ちの街
+
+■ Style of Music
+J-pop ballad, piano and strings, emotional build to a big chorus, wintry, sleigh bells, Japanese female vocal
+
+■ Instrumental
+OFF
+
+■ Lyrics
+[Intro]
+
+[Verse 1]
+白い息ひとつ　ほどけて消えた
+駅前のツリー　また灯りがともる
+ポケットの中で　あたためた言葉
+今年こそはって　何度も言い聞かせた
+
+[Pre-Chorus]
+空が少しだけ　低くなった夜
+君の足音を　数えている
+
+[Chorus]
+雪待ちの街で　君を待っている
+まだ降らない空に　願いをひとつ
+最初のひとひらが　肩にとまったら
+言えなかったこと　ちゃんと伝えるよ
+
+[Verse 2]
+ショーウィンドウ越しに　映るふたり
+あの冬よりも　少し大人になって
+すれ違うたびに　遠回りした
+その全部が今　ここへ続いてた
+
+[Pre-Chorus]
+街の音がすっと　静かになる
+君の名前を　そっと呼んだ
+
+[Chorus]
+雪待ちの街で　君を待っている
+まだ降らない空に　願いをひとつ
+最初のひとひらが　肩にとまったら
+言えなかったこと　ちゃんと伝えるよ
+
+[Bridge]
+寒いねって笑う　君の頬が
+どんな灯りより　きれいだった
+
+[Final Chorus]
+雪が降りだした　君が手をふった
+白く染まる街で　願いがかなう
+最初のひとひらを　ふたりで見上げて
+「好きだよ」って言うよ　この冬のはじまりに
+
+[Outro]
+
+
+生成された2曲のうち良い方をダウンロードして、
+tsubuan/songs/2026-12-15/audio.mp3（WAVなら audio.wav）として追加してください。
