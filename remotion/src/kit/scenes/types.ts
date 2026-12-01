@@ -13,6 +13,7 @@ export type SceneTransition = "cut" | "fade" | "whip" | "slide" | "flash";
 
 export type SceneItem = {
   text: string;
+  label?: string | null; // list: shown above the item instead of the number (e.g. 方法1 / POINT)
   t?: number | null; // second of the output timeline (from at: word:… on export); absent — items are spaced evenly
   at?: string | null;
   from?: "me" | "them" | "system" | null; // chat

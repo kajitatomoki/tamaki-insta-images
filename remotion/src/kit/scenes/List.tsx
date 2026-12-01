@@ -26,16 +26,17 @@ export const List: React.FC<{ c: SceneCtx }> = ({ c }) => {
   const titleH = (title.length ? title.length * titleSize * (plates ? 1.21 : 1.1) + titleGap : 0) + (label ? LABEL_SIZE + 20 : 0);
   const gap = card ? 18 : plates ? 12 : 24;
   const want = c.mode === "panel" ? 52 : card ? 46 : plates ? 58 : c.mode === "full" ? 72 : 54;
-  const numW = (s: number) => Math.round(s * 1.75);
+  const labeled = (spec.items ?? []).some((i) => i && i.label); // labels sit on their own line above each item, no number column
+  const numW = (s: number) => (labeled ? 0 : Math.round(s * 1.75));
   // font size: all items fit the height, the longest word fits the width (the plate adds 0.36 em); among sizes
   // want…0.75·want take the one with the fewest line breaks (a short item is not split over two lines), on a tie the larger one
   const texts = items.map((i) => i.text);
   const avail = c.inner.h - titleH;
-  const lines = (s: number) => texts.reduce((a, t) => a + wrapCount(t, fonts.body, s, 600, c.inner.w - numW(s) - 0.4 * s, ready), 0);
+  const lines = (s: number) => texts.reduce((a, t) => a + wrapCount(t, fonts.body, s, 600, c.inner.w - numW(s) - 0.4 * s, ready), 0) + (labeled ? items.length * 0.75 : 0);
   const fits = (s: number) => fitWrapped({ texts, font: fonts.body, weight: 600, size: s, width: c.inner.w - numW(s) - 0.4 * s, height: avail,
-    lh: 1.18, gap, extra: items.length * 0.14 * s, ready, min: 30 }) === s;
+    lh: 1.18, gap, extra: items.length * (labeled ? 1.6 : 0.14) * s, ready, min: 30 }) === s;
   let size = fitWrapped({ texts, font: fonts.body, weight: 600, size: want, width: c.inner.w - numW(want) - 0.4 * want, height: avail, lh: 1.18,
-    gap, extra: items.length * 0.14 * want, ready, min: 30 });
+    gap, extra: items.length * (labeled ? 1.6 : 0.14) * want, ready, min: 30 });
   let best = lines(size);
   for (let s = size - 2; s >= Math.round(0.75 * want); s -= 2) {
     const n = lines(s);
@@ -74,6 +75,24 @@ export const List: React.FC<{ c: SceneCtx }> = ({ c }) => {
                   </span>
                   {glue(it.text)}
                 </span>
+              </div>
+            );
+          }
+          if (labeled) {
+            return (
+              <div key={k} style={{ display: "flex", flexDirection: "column", opacity: m.opacity, transform: m.transform, transformOrigin: "0% 50%" }}>
+                {it.label ? (
+                  <div style={{ marginTop: k ? "0.5em" : 0, marginBottom: "0.45em" }}>
+                    <span style={{ fontFamily: fonts.heading, fontWeight: 800, fontSize: Math.round(size * 0.82), lineHeight: 1.1, letterSpacing: "0.06em",
+                      color: card ? surf.text : surf.accent, border: `3px solid ${card ? surf.text : surf.accent}`, borderRadius: 10, padding: "0.06em 0.4em" }}>{it.label}</span>
+                  </div>
+                ) : null}
+                <div style={{ fontFamily: fonts.body, fontWeight: 600, fontSize: size, lineHeight: 1.18, color: on ? surf.hiText : surf.text }}>
+                  <span style={{ backgroundColor: on ? surf.hiBg : undefined, padding: "0.02em 0.18em 0.06em", boxDecorationBreak: "clone",
+                    WebkitBoxDecorationBreak: "clone", marginLeft: "-0.18em" }}>
+                    {glue(it.text)}
+                  </span>
+                </div>
               </div>
             );
           }
