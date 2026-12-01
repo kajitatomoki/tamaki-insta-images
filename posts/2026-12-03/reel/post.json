@@ -2,7 +2,7 @@
   "type": "reel",
   "title": "リール：白凛",
   "scheduled": "2026-12-03T20:00:00+09:00",
-  "approved": false,
+  "approved": true,
   "version": 4,
   "video": "reel.mp4",
   "cover": "reel_cover.jpg",
