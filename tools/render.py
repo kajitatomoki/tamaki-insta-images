@@ -4,7 +4,7 @@ Usage: python3 -I tools/render.py posts/2026-12-09        # writes 01.jpg.. and 
 spec.json:
 {
   "slides": [
-    {"type": "cover", "img": "koigokoro_red_dark", "title": "...", "sub": "...", "eyebrow": "CHRISTMAS GIFT", "countdown": true},
+    {"type": "cover", "img": "koigokoro_red_dark", "title": "...", "sub": "...", "eyebrow": "CHRISTMAS GIFT", "countdown": "big"|true|false},  # big (default): large countdown block at the top
     {"type": "photo", "img": "minamo_side", "eyebrow": "MINAMO", "title": "...", "sub": "...", "zoom": 1.0, "cy": null},
     {"type": "pair", "ring": "hakurin_satin", "box": "box_pink", "name": "白凛", "box_name": "桃", "copy": "..."},
     {"type": "grid", "eyebrow": "...", "title": "...", "imgs": ["koigokoro_red_dark", ...], "line1": "...", "line2": "...", "countdown": true},
@@ -92,9 +92,28 @@ def chip(d, date, y):
     t = f"クリスマスまで あと{days}日"; f = MINM(30); w = d.textlength(t, font=f) + 64; x = (W - w) / 2
     d.rounded_rectangle([x, y, x + w, y + 56], radius=28, fill=RED); d.text((x + 32, y + 9), t, font=f, fill=CREAM)
 
+def bigcount(im, date, y, width=None):
+    """Large 'クリスマスまで あと N 日' block at the top (owner request 2026-12-01: countdown first and emphasized). Returns im."""
+    days = (XMAS - date).days
+    if days <= 0: return im
+    width = width or im.width; ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); o = ImageDraw.Draw(ov)
+    top, bot = MINM(44), MIN(76); num = MIN(190); t1, ta, tn, tb = "クリスマスまで", "あと", str(days), "日"
+    wa, wn, wb = o.textlength(ta, font=bot), o.textlength(tn, font=num), o.textlength(tb, font=bot)
+    pw = max(wa + wn + wb + 40, o.textlength(t1, font=top)) + 120; x0 = (width - pw) / 2
+    o.rounded_rectangle([x0, y, x0 + pw, y + 330], radius=36, fill=(14, 13, 11, 205), outline=GOLD + (255,), width=3)
+    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"); d = ImageDraw.Draw(im)
+    tw = d.textlength(t1, font=top); d.text(((width - tw) / 2, y + 26), t1, font=top, fill=CREAM)
+    x = (width - (wa + wn + wb + 40)) / 2; base = y + 300
+    d.text((x, base), ta, font=bot, fill=CREAM, anchor="ls"); x += wa + 20
+    d.text((x, base + 6), tn, font=num, fill=GOLD, anchor="ls"); x += wn + 20
+    d.text((x, base), tb, font=bot, fill=CREAM, anchor="ls")
+    return im
+
 def s_cover(s, date):
     im = fade(crop(s["img"], W, H), 0.46, 250); d = ImageDraw.Draw(im)
-    if s.get("countdown", True): chip(d, date, 70)
+    cd = s.get("countdown", "big")
+    if cd == "big": im = bigcount(im, date, 60); d = ImageDraw.Draw(im)
+    elif cd: chip(d, date, 70)
     ctext(d, 960, s.get("eyebrow", "CHRISTMAS GIFT"), EB(s.get("eyebrow", "CHRISTMAS GIFT"), 32), GOLD, spacing=8)
     ctext(d, 1010, s["title"], fit(d, s["title"]), CREAM)
     d.line([(W / 2 - 40, 1112), (W / 2 + 40, 1112)], fill=GOLD, width=2)

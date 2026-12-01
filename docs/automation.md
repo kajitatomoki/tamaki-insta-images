@@ -40,7 +40,12 @@
    - `posts/<日付>/spec.json` を書き、`python3 -I tools/render.py posts/<日付>` で画像を作る（スライドの型は tools/render.py の先頭に説明あり）
    - `python3 -I tools/story.py posts/<日付>` でストーリーズ用の画像（story.jpg）も作る
    - `post.json` を書く：title, scheduled（`<日付>T<python3 -I tools/schedule.py <日付> carousel>:00+09:00`）, approved: false, version, images（render の出力名）, caption
-   - キャプション：冒頭「指輪専門本舗『環』TAMAKIでございます。\n〜手の届く贅沢を〜」、12/24まではクリスマスまでの日数、
+   - 【12/24まで・オーナー指定 2026-12-01】クリスマスまでの日数を「一番最初に・強調して」出す（カルーセルもリールも。承認済みの投稿は作り直さない）
+     - キャプションの1行目：「🎄クリスマスまで あと◯日🎄」（空行をはさんで、その下に冒頭のあいさつ）。tiktok_caption も1行目に同じ一文
+     - カルーセル：表紙（cover）の上部に大きなカウントダウン枠（render.py の cover は countdown の既定が "big"。消さない）
+     - リール：最初の画面に大きなカウントダウン枠。写真リール（tools/reel.py）は自動。reelsmaker・animation のリールは書き出し後に
+       `python3 -I tools/countdown.py posts/<日付>/reel/reel.mp4`（最初の3秒に重ねる）。ナレーションありなら最初の一言も「クリスマスまで、あと◯日。」
+   - キャプション：（1行目のカウントダウンの下に）「指輪専門本舗『環』TAMAKIでございます。\n〜手の届く贅沢を〜」、
      最後に価格・小箱・購入導線・素材の一文、ハッシュタグは5個まで（Instagramの上限。超えると投稿できない。#環TAMAKI を必ず入れ、12/25まではクリスマス系を1〜2個）
    - 季節のフリー素材（Pixabay）を1投稿に1〜2枚使う：`python3 -I tools/pixabay.py search "クリスマス イルミネーション" --n 8` で候補を出し、
      プレビューを見て選び、`python3 -I tools/pixabay.py get <id>` で assets/stock/ に保存。スライドは `scene`（季節の写真＋一言）か

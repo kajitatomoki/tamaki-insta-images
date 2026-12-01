@@ -2,7 +2,8 @@
 
 Usage: python3 -I tools/reel.py posts/<date>/reel.json   -> writes posts/<date>/reel.mp4 and reel_cover.jpg
 reel.json: {"clips": [{"img": "stock:5884606" | catalog name, "eyebrow": "...", "title": "...", "sub": "...", "dur": 3.0}, ...],
-            "cta": {"head": "...", "dur": 3.0}, "music": "silent_night" | "jingle_bells" | "winter_emo" (optional, see tools/music.py)}
+            "cta": {"head": "...", "dur": 3.0}, "music": "silent_night" | "jingle_bells" | "winter_emo" (optional, see tools/music.py),
+            "countdown": true (default; big "クリスマスまで あと N 日" on the first clip until 12/24)}
 Text sits in the upper-middle band so the Reels UI (bottom and right edge) does not cover it. Instagram's own music library
 cannot be attached through the API, so music comes from tools/music.py (synthesized, royalty-free); without "music" a silent track is used.
 """
@@ -66,7 +67,11 @@ def build(spec_path):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp); parts = []
         for i, c in enumerate(clips):
-            img = cta(c) if c.get("_cta") else still(c); p = tmp / f"s{i}.png"; img.save(p)
+            img = cta(c) if c.get("_cta") else still(c)
+            if i == 0 and spec.get("countdown", True):  # owner request: Christmas countdown first and emphasized
+                import datetime as dt
+                img = R.bigcount(img, dt.date.fromisoformat(out.parent.name if out.name == "reel" else out.name), 140)
+            p = tmp / f"s{i}.png"; img.save(p)
             if i == 0: img.convert("RGB").save(out / "reel_cover.jpg", quality=90)
             dur = float(c.get("dur", 3.0)); n = int(dur * fps); v = tmp / f"c{i}.mp4"
             zoom = "1" if c.get("_cta") else f"1+0.06*on/{n}"
