@@ -66,6 +66,9 @@
      reelsmaker（IT Reelsmaker の scenes-only：文字が主役。edit/promo-<名前>/ に visual_plan を作り tools/promo.py <edit> <music> posts/<日付>/reel）を週2本、
      animation（animation-studio：手描き風アニメ。プラグインが使えるときだけ）を週1本まで
    - `python3 -I tools/reel.py posts/<日付>/reel/reel.json` で reel.mp4 / reel_cover.jpg / プレビューを作る
+   - 【オーナー指定 2026-12-01】すべての新しいリールの冒頭に、叫び吹き出し「クリぼっちは見ないで！！」＋「ドンッ」の効果音（約1.3秒）を付ける。
+     どのスタイルでも一番最後に `python3 -I tools/hook.py posts/<日付>/reel/reel.mp4`（countdown.py の後。カウントダウンは吹き出しの直後に出る）。
+     12/26以降の文言はオーナーに確認する（それまでは既定の文言のまま）。承認済みのリールには付けない
    - `reel/post.json`：type "reel", title「リール：…」, scheduled `<日付>T<python3 -I tools/schedule.py <日付> reel>:00+09:00`, approved false, version, video "reel.mp4", cover "reel_cover.jpg", music, caption（ハッシュタグ5個まで）,
      tiktok_caption（TikTok用。1〜2行の短いフック＋絵文字1〜2個＋ハッシュタグ5個。「でございます」は使わず、学生にも届く話し言葉。#環TAMAKI を入れる）
    - 動画から数コマ切り出して（ffmpeg -ss）文字の重なりや文字化けがないか見る
