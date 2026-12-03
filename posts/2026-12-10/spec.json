@@ -1,0 +1,47 @@
+{
+  "title": "はじめてのクリスマスに、センスのいい指輪を。（恋心 青・紫）",
+  "slides": [
+    {
+      "type": "cover",
+      "img": "koigokoro_purple",
+      "eyebrow": "FIRST CHRISTMAS",
+      "title": "はじめてのクリスマスに。",
+      "sub": "センスのいい、ハートの指輪「恋心」"
+    },
+    {
+      "type": "scene",
+      "img": "stock:7664142",
+      "eyebrow": "FOR STUDENTS",
+      "title": "お小遣いでも、本気の贈り物を。",
+      "sub": "全商品 一律2,000円",
+      "dim": 0.3,
+      "countdown": false
+    },
+    {
+      "type": "photo",
+      "img": "koigokoro_blue",
+      "eyebrow": "KOIGOKORO / BLUE",
+      "title": "青　深い夜の色",
+      "sub": "落ち着いた彼女に、大人っぽく"
+    },
+    {
+      "type": "pair",
+      "ring": "koigokoro_purple",
+      "box": "box_pink",
+      "name": "恋心（紫）",
+      "box_name": "桃",
+      "copy": "やさしい紫を、桃色の小箱に。"
+    },
+    {
+      "type": "framed",
+      "bg": "stock:5813875",
+      "ring": "koigokoro_red_held",
+      "title": "彼女の好きな色を、思い出して。",
+      "sub": "恋心は7色、小箱は6色から選べます"
+    },
+    {
+      "type": "cta",
+      "head": "はじめての聖夜の贈り物に"
+    }
+  ]
+}
