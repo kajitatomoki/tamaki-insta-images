@@ -213,7 +213,7 @@ RENDER = {"scene": s_scene, "framed": s_framed, "cover": s_cover, "photo": s_pho
 
 def render(folder):
     folder = pathlib.Path(folder); folder = folder if folder.is_absolute() else ROOT / folder
-    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8")); date = dt.date.fromisoformat(folder.name)
+    spec = json.loads((folder / "spec.json").read_text(encoding="utf-8")); date = dt.date.fromisoformat(spec.get("countdown_date", folder.name))  # countdown_date: when a post goes out on another day
     for old in folder.glob("[0-9][0-9].jpg"): old.unlink()
     (folder / "thumbs").mkdir(exist_ok=True)
     for old in (folder / "thumbs").glob("*.jpg"): old.unlink()

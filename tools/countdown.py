@@ -1,6 +1,6 @@
 """Overlay the big 'クリスマスまで あと N 日' block on the first seconds of any 9:16 reel video (for reelsmaker / animation reels).
 
-Usage: python3 -I tools/countdown.py posts/<date>/reel/reel.mp4 [--secs 3.0] [--y 140]
+Usage: python3 -I tools/countdown.py posts/<date>/reel/reel.mp4 [--secs 3.0] [--y 140] [--date YYYY-MM-DD (posting day, if not the folder's)]
 Rewrites reel.mp4 in place (audio copied), and refreshes reel_cover.jpg / reel_preview.mp4 / reel_cover_small.jpg next to it.
 Does nothing on or after 12/25. tools/reel.py (photo reels) already draws it on the first clip, so do not run this on those.
 """
@@ -12,7 +12,7 @@ from PIL import Image
 def main(a):
     mp4 = pathlib.Path(a[0]); secs = float(a[a.index("--secs") + 1]) if "--secs" in a else 3.0
     y = int(a[a.index("--y") + 1]) if "--y" in a else 140
-    d = mp4.parent; date = dt.date.fromisoformat(d.parent.name if d.name == "reel" else d.name)
+    d = mp4.parent; date = dt.date.fromisoformat(a[a.index("--date") + 1] if "--date" in a else (d.parent.name if d.name == "reel" else d.name))
     if (R.XMAS - date).days <= 0: print("after Christmas: nothing to do"); return
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp); png = tmp / "cd.png"
