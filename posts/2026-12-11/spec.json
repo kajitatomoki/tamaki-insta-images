@@ -1,0 +1,45 @@
+{
+  "title": "プレゼント交換にも、ちょうどいい指輪。（陽だまり・白凛・恋心 黄）",
+  "slides": [
+    {
+      "type": "cover",
+      "img": "koigokoro_yellow",
+      "eyebrow": "GIFT EXCHANGE",
+      "title": "プレゼント交換にも。",
+      "sub": "全商品 一律2,000円の指輪"
+    },
+    {
+      "type": "scene",
+      "img": "stock:3823530",
+      "eyebrow": "CHRISTMAS PARTY",
+      "title": "クリスマス会の、とっておき。",
+      "sub": "友達へのプレゼントにも",
+      "dim": 0.3,
+      "countdown": false
+    },
+    {
+      "type": "photo",
+      "img": "hidamari",
+      "title": "陽だまり　あたたかなゴールド",
+      "sub": "大粒の一粒石で、華やかに"
+    },
+    {
+      "type": "photo",
+      "img": "hakurin_satin",
+      "title": "白凛　すっきりシルバー",
+      "sub": "どんな服にも合わせやすい"
+    },
+    {
+      "type": "pair",
+      "ring": "koigokoro_yellow",
+      "box": "box_yellow_ringed",
+      "name": "恋心（黄）",
+      "box_name": "黄",
+      "copy": "明るい黄色を、黄色の小箱に。"
+    },
+    {
+      "type": "cta",
+      "head": "笑顔になる贈り物を"
+    }
+  ]
+}
