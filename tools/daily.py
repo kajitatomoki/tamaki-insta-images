@@ -21,6 +21,9 @@ def main():
     reel = "--kind" in args and args[args.index("--kind") + 1] == "reel"
     folder = ROOT / "posts" / today / ("reel" if reel else "")
     pj = folder / "post.json"
+    sys.path.insert(0, str(ROOT / "tools")); import schedule
+    if not pj.exists() and not schedule.is_day("reel" if reel else "carousel", dt.date.fromisoformat(today)):
+        print(f"NOT_POST_DAY: {today} is not a {'reel' if reel else 'carousel'} day (carousel every 5 days, reel every 2 days)"); return
     if not pj.exists():
         print(f"NO_POST: {today} has no prepared post"); return
     post = json.loads(pj.read_text(encoding="utf-8"))

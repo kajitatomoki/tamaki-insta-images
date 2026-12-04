@@ -1,30 +1,37 @@
 {
  "clips": [
   {
-   "img": "stock:1088142",
-   "eyebrow": "HIDAMARI",
-   "title": "冬のぬくもりを、指先に。",
-   "sub": "大粒の指輪「陽だまり」",
+   "img": "stock:8449616",
+   "eyebrow": "KOIGOKORO / RED",
+   "title": "聖夜に、まっすぐな想いを。",
+   "sub": "ハートの指輪「恋心」赤",
    "dur": 3.0
   },
   {
-   "img": "hidamari",
-   "eyebrow": "HIDAMARI",
-   "title": "華やかな、大粒の輝き",
-   "sub": "",
+   "img": "koigokoro_red_dark",
+   "eyebrow": "KOIGOKORO",
+   "title": "情熱の赤",
+   "sub": "光を受けて、深くきらめく",
    "dur": 2.6
   },
   {
-   "img": "hidamari_hand",
-   "eyebrow": "HIDAMARI",
-   "title": "ゴールドカラーで、手元をあたたかく",
-   "sub": "",
+   "img": "koigokoro_red_nails",
+   "eyebrow": "KOIGOKORO",
+   "title": "指先に、小さなハート",
+   "sub": "さりげなく、でも確かに",
    "dur": 2.6
   },
   {
-   "img": "stock:4651978",
-   "eyebrow": "WINTER TOWN",
-   "title": "灯りのともる、冬の街へ。",
+   "img": "koigokoro_red_held",
+   "eyebrow": "KOIGOKORO",
+   "title": "赤い小箱と合わせて",
+   "sub": "聖夜の贈り物に",
+   "dur": 2.6
+  },
+  {
+   "img": "stock:3023415",
+   "eyebrow": "MERRY CHRISTMAS",
+   "title": "赤い光に、想いをのせて。",
    "sub": "",
    "dur": 2.6
   }
@@ -32,5 +39,5 @@
  "cta": {
   "head": "聖なる夜の贈り物に"
  },
- "music": "jingle_bells"
+ "music": "silent_night"
 }
