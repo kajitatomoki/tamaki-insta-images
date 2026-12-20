@@ -1,0 +1,38 @@
+{
+ "clips": [
+  {
+   "img": "stock:1281534",
+   "eyebrow": "THANK YOU 2026",
+   "title": "今年もおつかれさま",
+   "sub": "がんばった自分に、ご褒美を。",
+   "dur": 3.0
+  },
+  {
+   "img": "hidamari_hand",
+   "eyebrow": "華やかに年を越すなら",
+   "title": "陽だまり",
+   "sub": "大粒のゴールドで、新しい年を明るく",
+   "dur": 2.8
+  },
+  {
+   "img": "hakurin_satin",
+   "eyebrow": "毎日つけるなら",
+   "title": "白凛",
+   "sub": "どんな服にも合う、凛としたひと粒",
+   "dur": 2.8
+  },
+  {
+   "img": "minamo_hand",
+   "eyebrow": "さりげなく輝くなら",
+   "title": "水面",
+   "sub": "光をうつす、やわらかなきらめき",
+   "dur": 2.8
+  }
+ ],
+ "cta": {
+  "head": "全部 2,000円で選べます",
+  "eyebrow": "FOR YOURSELF"
+ },
+ "music": "piano_emo",
+ "countdown": false
+}
