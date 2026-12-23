@@ -1,0 +1,48 @@
+{
+ "title": "お正月の装いに似合う指輪3選",
+ "slides": [
+  {
+   "type": "cover",
+   "img": "hidamari",
+   "eyebrow": "NEW YEAR",
+   "title": "お正月の装いに似合う指輪3選",
+   "sub": "新しい年を、指先から。",
+   "countdown": false
+  },
+  {
+   "type": "scene",
+   "img": "stock:9999892",
+   "eyebrow": "HAPPY NEW YEAR",
+   "title": "新しい年は、新しい指輪で",
+   "sub": "お年玉で、自分へのご褒美を",
+   "dim": 0.45,
+   "countdown": false
+  },
+  {
+   "type": "photo",
+   "img": "hidamari_hand",
+   "eyebrow": "",
+   "title": "華やかに迎えるなら　陽だまり",
+   "sub": "大粒のゴールドが、晴れ着にも映えます"
+  },
+  {
+   "type": "photo",
+   "img": "hakurin_satin",
+   "eyebrow": "",
+   "title": "凛と過ごすなら　白凛",
+   "sub": "どんな装いにも合う、すっきりシルバー"
+  },
+  {
+   "type": "photo",
+   "img": "minamo_close",
+   "eyebrow": "",
+   "title": "さりげなく輝くなら　水面",
+   "sub": "初詣にも、普段の手元にも"
+  },
+  {
+   "type": "cta",
+   "head": "新しい年の、手の届く贅沢を",
+   "eyebrow": "HAPPY NEW YEAR"
+  }
+ ]
+}
