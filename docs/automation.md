@@ -78,6 +78,7 @@
    - Artifact publish：file_path `/home/user/tamaki-insta-images/app/index.html`, url は上の承認ページ, root `/home/user/tamaki-insta-images`,
      files は出力の files そのまま（null は古い日付・古い版の削除。overwrite_unread にその null のパスを並べる）。
      publish が成功したら `python3 -I tools/app_rows.py --record` を実行して app/published.json をコミット
+   - （Artifact ツールが無いセッションでは claude-artifacts の publish_files を使う：slug c36e581d-9c75-4c94-b095-778ac9096dce、files は {as: 公開パス, path: 絶対パス}、null のパスは remove に並べる。DB は db_write（path は posts/<id>）)
    - DB：作った/作り直したドキュメント（カルーセルは日付、リールは `日付_reel`）を set（既存は if_version 付き）。status は `pending`、decidedAt/decidedVersion は消す
 6. ユーザーに短く報告：新しく作った日付と内容、承認待ちの件数、承認ページのURL
 
