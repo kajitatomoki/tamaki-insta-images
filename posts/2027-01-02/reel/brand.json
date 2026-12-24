@@ -1,0 +1,11 @@
+{"style": "colorcut", "music": "pop_bright", "hook": ["恋心", "全7色"], "hook_sub": "あなたは、どの色？",
+ "cuts": [
+  {"img": "koigokoro_red_dark", "en": "RED", "ja": "赤", "sub": "まっすぐな想い"},
+  {"img": "koigokoro_pink", "en": "PINK", "ja": "桃", "sub": "恋のときめき"},
+  {"img": "koigokoro_yellow", "en": "YELLOW", "ja": "黄", "sub": "明るい笑顔"},
+  {"img": "koigokoro_green", "en": "GREEN", "ja": "緑", "sub": "やすらぎ"},
+  {"img": "koigokoro_blue", "en": "BLUE", "ja": "青", "sub": "深い夜の色"},
+  {"img": "koigokoro_purple", "en": "PURPLE", "ja": "紫", "sub": "気品"},
+  {"img": "koigokoro_white", "en": "WHITE", "ja": "白", "sub": "澄んだ輝き"}
+ ], "grid_q": "あなたは何色？",
+ "cta": {"head": "全7色、どれも2,000円", "eyebrow": "KOIGOKORO"}}

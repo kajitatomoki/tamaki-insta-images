@@ -1,0 +1,9 @@
+{"style": "pov", "music": "lofi_chill", "title": "POV：学生の彼が、指輪を選んだ日",
+ "beats": [
+  {"img": "koigokoro_red_held", "text": "はじめての指輪は、\nハートにしようと決めた", "dur": 3.0},
+  {"img": "koigokoro_red_dark", "text": "色は、彼女が好きな赤", "dur": 2.6},
+  {"img": "box_red", "text": "小箱も、同じ赤にした", "dur": 2.6},
+  {"img": "koigokoro_red_nails", "text": "「これ、私に？」", "dur": 2.8}
+ ],
+ "cover_frame": 60,
+ "cta": {"head": "はじめての指輪に", "eyebrow": "FOR HER"}}

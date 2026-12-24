@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 JST = dt.timezone(dt.timedelta(hours=9)); PUB = ROOT / "app/published.json"
 MUSIC = {"silent_night": "きよしこの夜（オルゴール）", "jingle_bells": "ジングルベル（オルゴール）", "winter_emo": "オリジナル曲（オルゴール）",
          "piano_emo": "ピアノ（オリジナル）", "lofi_chill": "ローファイ（オリジナル）", "pop_bright": "ポップ（オリジナル）"}
-STYLE = {"photo": "写真スタイル", "reelsmaker": "文字アニメ（IT Reelsmaker）", "animation": "手描きアニメ"}
+STYLE = {"photo": "写真スタイル", "reelsmaker": "文字アニメ（IT Reelsmaker）", "animation": "手描きアニメ", "brandreel": "ブランド動画の型"}
 
 def thumbs(folder, images):
     t = folder / "thumbs"; t.mkdir(exist_ok=True)
