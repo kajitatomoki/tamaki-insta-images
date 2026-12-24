@@ -1,0 +1,12 @@
+{
+ "clips": [
+  {"img": "stock:7733877", "eyebrow": "LAST NIGHT OF 2026", "title": "今年最後の夜に", "sub": "自分へ、小さな贈りものを。", "dur": 3.0},
+  {"img": "box_blue", "eyebrow": "小箱の色も、選べます", "title": "青", "sub": "大晦日の、深い夜の色", "dur": 2.6},
+  {"img": "box_red", "eyebrow": "小箱の色も、選べます", "title": "赤", "sub": "新しい年を、縁起よく", "dur": 2.6},
+  {"img": "box_pink", "eyebrow": "小箱の色も、選べます", "title": "桃", "sub": "やさしい気持ちで、年明けを", "dur": 2.6},
+  {"img": "box_water", "eyebrow": "小箱の色も、選べます", "title": "水", "sub": "澄んだ気持ちで、新しい一年を", "dur": 2.6}
+ ],
+ "cta": {"head": "指輪も小箱の色も、選べて2,000円", "eyebrow": "HAPPY NEW YEAR"},
+ "music": "winter_emo",
+ "countdown": false
+}
