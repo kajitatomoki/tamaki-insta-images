@@ -2,7 +2,7 @@
  "type": "reel",
  "title": "リール：今年最後の夜に、小箱の色を選ぶ",
  "scheduled": "2026-12-31T20:00:00+09:00",
- "approved": false,
+ "approved": true,
  "version": 1,
  "video": "reel.mp4",
  "cover": "reel_cover.jpg",
