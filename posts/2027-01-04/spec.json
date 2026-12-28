@@ -1,0 +1,184 @@
+{
+ "title": "新年に知りたい、指輪をつける指の意味",
+ "slides": [
+  {
+   "type": "cover",
+   "img": "koigokoro_red_held",
+   "eyebrow": "NEW YEAR 2027",
+   "title": "指輪をつける指の意味",
+   "sub": "今年の願いを、指先に。",
+   "countdown": false
+  },
+  {
+   "type": "text",
+   "eyebrow": "RIGHT HAND",
+   "lines": [
+    [
+     "右手の指",
+     "h",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "親指",
+     "m",
+     "gold"
+    ],
+    [
+     "目標をかなえる力",
+     "s",
+     "cream"
+    ],
+    [
+     "人差し指",
+     "m",
+     "gold"
+    ],
+    [
+     "集中力・行動力",
+     "s",
+     "cream"
+    ],
+    [
+     "中指",
+     "m",
+     "gold"
+    ],
+    [
+     "直感・ひらめき",
+     "s",
+     "cream"
+    ],
+    [
+     "薬指",
+     "m",
+     "gold"
+    ],
+    [
+     "心の安定・恋のはじまり",
+     "s",
+     "cream"
+    ],
+    [
+     "小指",
+     "m",
+     "gold"
+    ],
+    [
+     "魅力・表現力",
+     "s",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "※昔から、そう言われている意味です",
+     "s",
+     "muted"
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "eyebrow": "LEFT HAND",
+   "lines": [
+    [
+     "左手の指",
+     "h",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "親指",
+     "m",
+     "gold"
+    ],
+    [
+     "意志をつらぬく",
+     "s",
+     "cream"
+    ],
+    [
+     "人差し指",
+     "m",
+     "gold"
+    ],
+    [
+     "前向きな気持ち",
+     "s",
+     "cream"
+    ],
+    [
+     "中指",
+     "m",
+     "gold"
+    ],
+    [
+     "人とのご縁",
+     "s",
+     "cream"
+    ],
+    [
+     "薬指",
+     "m",
+     "gold"
+    ],
+    [
+     "愛・絆",
+     "s",
+     "cream"
+    ],
+    [
+     "小指",
+     "m",
+     "gold"
+    ],
+    [
+     "チャンス・変化",
+     "s",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "※昔から、そう言われている意味です",
+     "s",
+     "muted"
+    ]
+   ]
+  },
+  {
+   "type": "photo",
+   "img": "minamo_hand",
+   "eyebrow": "",
+   "title": "願いに合わせて、指を選ぶ",
+   "sub": "今年は、どの指につけますか？"
+  },
+  {
+   "type": "photo",
+   "img": "hidamari_hand",
+   "eyebrow": "",
+   "title": "新しい一年を、指先から",
+   "sub": "大粒のゴールドで、明るい年に"
+  },
+  {
+   "type": "cta",
+   "head": "今年の願いを、指先に",
+   "eyebrow": "HAPPY NEW YEAR"
+  }
+ ]
+}
