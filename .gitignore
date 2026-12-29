@@ -4,3 +4,5 @@ remotion/out/
 remotion/public/
 edit/*/transcripts/
 anim/*/out/
+__pycache__/
+*.pyc
