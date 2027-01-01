@@ -1,0 +1,9 @@
+{"style": "colorcut", "music": "pop_bright", "hook": ["あなたは", "どの指輪タイプ？"], "hook_sub": "2027年の、わたしの指輪",
+ "beats_per_cut": 3,
+ "cuts": [
+  {"img": "hakurin_satin", "en": "CLASSIC", "ja": "白凛", "sub": "凛とした、王道タイプ"},
+  {"img": "minamo_close", "en": "COOL", "ja": "水面", "sub": "深い夜の色が似合う、クールタイプ"},
+  {"img": "hidamari", "en": "GORGEOUS", "ja": "陽だまり", "sub": "大粒で華やか、ゴージャスタイプ"},
+  {"img": "koigokoro_pink", "en": "CUTE", "ja": "恋心", "sub": "ハートが好きな、キュートタイプ"}
+ ], "grid_q": "あなたはどのタイプ？",
+ "cta": {"head": "どのタイプも、2,000円", "eyebrow": "HAPPY NEW YEAR"}}
