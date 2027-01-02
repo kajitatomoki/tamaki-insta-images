@@ -1,0 +1,97 @@
+{
+ "title": "成人の日に贈る指輪（恋心・白凛・陽だまり）",
+ "slides": [
+  {
+   "type": "scene",
+   "img": "stock:7760055",
+   "eyebrow": "COMING OF AGE DAY",
+   "title": "成人の日に贈る指輪",
+   "sub": "大人になる大切な人へ",
+   "dim": 0.3,
+   "countdown": false
+  },
+  {
+   "type": "framed",
+   "bg": "stock:7760055",
+   "ring": "koigokoro_red_dark",
+   "title": "華やかな日に　恋心（赤）",
+   "sub": "晴れの日に映える、ハートのきらめき",
+   "countdown": false
+  },
+  {
+   "type": "photo",
+   "img": "hakurin_satin",
+   "eyebrow": "",
+   "title": "これからも毎日に　白凛",
+   "sub": "大人の手元に似合う、すっきりシルバー"
+  },
+  {
+   "type": "photo",
+   "img": "hidamari_hand",
+   "eyebrow": "",
+   "title": "お祝いを華やかに　陽だまり",
+   "sub": "大粒のゴールドで、特別な一日を"
+  },
+  {
+   "type": "text",
+   "eyebrow": "GIFT POINT",
+   "lines": [
+    [
+     "贈るときのポイント",
+     "h",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "POINT 1",
+     "l",
+     "gold"
+    ],
+    [
+     "小箱の色を、お相手の好きな色に",
+     "m",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "POINT 2",
+     "l",
+     "gold"
+    ],
+    [
+     "サイズに迷ったら、DMでご相談ください",
+     "m",
+     "cream"
+    ],
+    [
+     "",
+     "s",
+     "cream"
+    ],
+    [
+     "POINT 3",
+     "l",
+     "gold"
+    ],
+    [
+     "「おめでとう」のひとことを添えて",
+     "m",
+     "cream"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "head": "大人への一歩に、指輪を",
+   "eyebrow": "CONGRATULATIONS"
+  }
+ ]
+}
